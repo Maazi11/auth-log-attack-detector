@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+reports/
+# never commit real logs from production systems
+real-logs/
+*.evtx
+.env
