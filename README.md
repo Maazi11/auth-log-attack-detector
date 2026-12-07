@@ -214,7 +214,7 @@ substring checks (`command__contains: /bin/bash`) and negation (`not_user: svc_b
 pytest -v
 ```
 
-49 tests cover the parsers (syslog and RFC 3339 timestamps, timezone conversion,
+53 tests cover the parsers (syslog and RFC 3339 timestamps, timezone conversion,
 Windows group-membership edge cases, malformed input), the engine (thresholds,
 window expiry, burst de-duplication, distinct counting, sequence ordering, rule
 validation), an end-to-end check against the ground truth, and an HTML-injection test proving that hostile log content is escaped in the report. GitHub Actions runs
