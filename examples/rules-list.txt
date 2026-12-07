@@ -1,0 +1,10 @@
+AUTH-001  high     aggregate T1110.001              Brute-force password guessing from a single source
+AUTH-002  high     aggregate T1110.003              Password spraying across many accounts
+AUTH-003  critical sequence  T1110, T1078           Successful login after repeated failures (possible compromised credentials)
+AUTH-004  medium   match     T1136.001              New local user account created
+AUTH-005  high     match     T1098                  User added to a privileged group
+AUTH-006  high     match     T1070.001              Security audit log cleared
+AUTH-007  low      match     T1078                  Successful interactive login outside business hours
+AUTH-008  medium   match     T1110                  Account locked out
+AUTH-009  medium   match     T1548.003              Root shell obtained through sudo
+AUTH-010  high     match     T1021.001, T1078       RDP login from an external address

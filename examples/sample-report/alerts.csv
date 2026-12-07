@@ -1,0 +1,17 @@
+alert_id,severity,rule_id,title,first_seen,last_seen,event_count,users,src_ips,hosts,mitre
+ALR-E83E73326F,critical,AUTH-003,Successful login after repeated failures (possible compromised credentials),2026-12-01T21:47:00+00:00,2026-12-01T21:49:30+00:00,10,deploy,192.0.2.77,web01,T1110;T1078
+ALR-55BDBC0338,critical,AUTH-003,Successful login after repeated failures (possible compromised credentials),2026-12-02T02:10:00+00:00,2026-12-02T02:17:05+00:00,31,Administrator;helpdesk,203.0.113.99,WS-FIN-07.corp.local,T1110;T1078
+ALR-F160EF2B71,high,AUTH-001,Brute-force password guessing from a single source,2026-12-01T10:02:00+00:00,2026-12-01T10:04:49+00:00,42,admin;root,203.0.113.45,web01,T1110.001
+ALR-210CEAA084,high,AUTH-002,Password spraying across many accounts,2026-12-01T13:10:00+00:00,2026-12-01T13:37:30+00:00,12,alice;bob;carol;dave;erin;frank;grace;heidi;ivan;judy;mallory;oscar,198.51.100.23,web01,T1110.003
+ALR-AA7AD50149,high,AUTH-005,User added to a privileged group,2026-12-01T21:51:20+00:00,2026-12-01T21:51:20+00:00,1,sysupdate,,web01,T1098
+ALR-1C4C6CEC9E,high,AUTH-001,Brute-force password guessing from a single source,2026-12-02T02:10:00+00:00,2026-12-02T02:15:22+00:00,30,Administrator;helpdesk,203.0.113.99,WS-FIN-07.corp.local,T1110.001
+ALR-C9390E9B8D,high,AUTH-010,RDP login from an external address,2026-12-02T02:17:05+00:00,2026-12-02T02:17:05+00:00,1,Administrator,203.0.113.99,WS-FIN-07.corp.local,T1021.001;T1078
+ALR-00ECF75B5F,high,AUTH-005,User added to a privileged group,2026-12-02T02:19:30+00:00,2026-12-02T02:19:30+00:00,1,svc_backup2,,WS-FIN-07.corp.local,T1098
+ALR-80C6364716,high,AUTH-006,Security audit log cleared,2026-12-02T02:24:00+00:00,2026-12-02T02:24:00+00:00,1,Administrator,,WS-FIN-07.corp.local,T1070.001
+ALR-F29FBBE91E,medium,AUTH-004,New local user account created,2026-12-01T09:30:00+00:00,2026-12-01T09:30:00+00:00,1,n.becker,,DC01.corp.local,T1136.001
+ALR-43430D8E80,medium,AUTH-009,Root shell obtained through sudo,2026-12-01T21:50:10+00:00,2026-12-01T21:50:10+00:00,1,deploy,,web01,T1548.003
+ALR-BECCA7AB3A,medium,AUTH-004,New local user account created,2026-12-01T21:51:00+00:00,2026-12-01T21:51:00+00:00,1,sysupdate,,web01,T1136.001
+ALR-6318E77C45,medium,AUTH-008,Account locked out,2026-12-02T02:15:33+00:00,2026-12-02T02:15:33+00:00,1,helpdesk,,DC01.corp.local,T1110
+ALR-2C8607EA2E,medium,AUTH-004,New local user account created,2026-12-02T02:19:00+00:00,2026-12-02T02:19:00+00:00,1,svc_backup2,,WS-FIN-07.corp.local,T1136.001
+ALR-DB907B5FA0,low,AUTH-007,Successful interactive login outside business hours,2026-12-01T21:49:30+00:00,2026-12-01T21:49:30+00:00,1,deploy,192.0.2.77,web01,T1078
+ALR-C11BEB790E,low,AUTH-007,Successful interactive login outside business hours,2026-12-02T02:17:05+00:00,2026-12-02T02:17:05+00:00,1,Administrator,203.0.113.99,WS-FIN-07.corp.local,T1078

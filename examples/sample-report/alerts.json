@@ -1,0 +1,2676 @@
+{
+  "summary": {
+    "generated_at": "2026-12-07T18:42:08+00:00",
+    "tool_version": "0.1.0",
+    "events_analyzed": 294,
+    "events_by_source": {
+      "linux": 195,
+      "windows": 99
+    },
+    "time_range": {
+      "start": "2026-12-01T00:01:00+00:00",
+      "end": "2026-12-02T02:24:00+00:00"
+    },
+    "alert_count": 16,
+    "alerts_by_severity": {
+      "critical": 2,
+      "high": 7,
+      "medium": 5,
+      "low": 2,
+      "informational": 0
+    },
+    "mitre_techniques": [
+      {
+        "id": "T1078",
+        "name": "Valid Accounts",
+        "tactic": "Initial Access / Persistence / Privilege Escalation",
+        "alerts": 5
+      },
+      {
+        "id": "T1110",
+        "name": "Brute Force",
+        "tactic": "Credential Access",
+        "alerts": 3
+      },
+      {
+        "id": "T1136.001",
+        "name": "Create Account: Local Account",
+        "tactic": "Persistence",
+        "alerts": 3
+      },
+      {
+        "id": "T1110.001",
+        "name": "Brute Force: Password Guessing",
+        "tactic": "Credential Access",
+        "alerts": 2
+      },
+      {
+        "id": "T1098",
+        "name": "Account Manipulation",
+        "tactic": "Persistence / Privilege Escalation",
+        "alerts": 2
+      },
+      {
+        "id": "T1110.003",
+        "name": "Brute Force: Password Spraying",
+        "tactic": "Credential Access",
+        "alerts": 1
+      },
+      {
+        "id": "T1021.001",
+        "name": "Remote Services: Remote Desktop Protocol",
+        "tactic": "Lateral Movement",
+        "alerts": 1
+      },
+      {
+        "id": "T1070.001",
+        "name": "Indicator Removal: Clear Windows Event Logs",
+        "tactic": "Defense Evasion",
+        "alerts": 1
+      },
+      {
+        "id": "T1548.003",
+        "name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching",
+        "tactic": "Privilege Escalation",
+        "alerts": 1
+      }
+    ],
+    "top_source_ips": [
+      {
+        "ip": "203.0.113.99",
+        "alerts": 4
+      },
+      {
+        "ip": "192.0.2.77",
+        "alerts": 2
+      },
+      {
+        "ip": "203.0.113.45",
+        "alerts": 1
+      },
+      {
+        "ip": "198.51.100.23",
+        "alerts": 1
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "alert_id": "ALR-E83E73326F",
+      "rule_id": "AUTH-003",
+      "title": "Successful login after repeated failures (possible compromised credentials)",
+      "severity": "critical",
+      "description": "5 or more failed logins followed by a successful login from the same source within 15 minutes. The brute force probably worked.",
+      "mitre": [
+        "T1110",
+        "T1078"
+      ],
+      "group": {
+        "src_ip": "192.0.2.77"
+      },
+      "first_seen": "2026-12-01T21:47:00+00:00",
+      "last_seen": "2026-12-01T21:49:30+00:00",
+      "event_count": 10,
+      "users": [
+        "deploy"
+      ],
+      "src_ips": [
+        "192.0.2.77"
+      ],
+      "hosts": [
+        "web01"
+      ],
+      "response": [
+        "Treat as an incident. Disable or reset the account that logged in.",
+        "Review everything the session did afterwards (sudo, new users, group changes).",
+        "Isolate the host if follow-on activity is found."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-01T21:47:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:47:00 web01 sshd[47816]: Failed password for deploy from 192.0.2.77 port 43859 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:47:11+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:47:11 web01 sshd[35896]: Failed password for deploy from 192.0.2.77 port 33806 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:47:25+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:47:25 web01 sshd[60659]: Failed password for deploy from 192.0.2.77 port 45728 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:47:35+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:47:35 web01 sshd[28744]: Failed password for deploy from 192.0.2.77 port 47092 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:47:48+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:47:48 web01 sshd[30309]: Failed password for deploy from 192.0.2.77 port 40281 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:48:04+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:48:04 web01 sshd[5717]: Failed password for deploy from 192.0.2.77 port 53509 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:48:15+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:48:15 web01 sshd[47299]: Failed password for deploy from 192.0.2.77 port 32908 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:48:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:48:30 web01 sshd[13030]: Failed password for deploy from 192.0.2.77 port 49730 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:48:43+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:48:43 web01 sshd[50206]: Failed password for deploy from 192.0.2.77 port 41505 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T21:49:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_success",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "method": "password"
+          },
+          "raw": "Dec  1 21:49:30 web01 sshd[23319]: Accepted password for deploy from 192.0.2.77 port 52045 ssh2"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-55BDBC0338",
+      "rule_id": "AUTH-003",
+      "title": "Successful login after repeated failures (possible compromised credentials)",
+      "severity": "critical",
+      "description": "5 or more failed logins followed by a successful login from the same source within 15 minutes. The brute force probably worked.",
+      "mitre": [
+        "T1110",
+        "T1078"
+      ],
+      "group": {
+        "src_ip": "203.0.113.99"
+      },
+      "first_seen": "2026-12-02T02:10:00+00:00",
+      "last_seen": "2026-12-02T02:17:05+00:00",
+      "event_count": 31,
+      "users": [
+        "Administrator",
+        "helpdesk"
+      ],
+      "src_ips": [
+        "203.0.113.99"
+      ],
+      "hosts": [
+        "WS-FIN-07.corp.local"
+      ],
+      "response": [
+        "Treat as an incident. Disable or reset the account that logged in.",
+        "Review everything the session did afterwards (sudo, new users, group changes).",
+        "Isolate the host if follow-on activity is found."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-02T02:10:00+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:10:00.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:11+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:10:11.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:22+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:10:22.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:32+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:10:32.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:43+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:10:43.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:55+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:10:55.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:08+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:11:08.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:18+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:11:18.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:29+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:11:29.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:39+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:11:39.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:50+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:11:50.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:01+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:01.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:14+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:14.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:27+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:27.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:36+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:36.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:47+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:12:47.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:59+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:59.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:09+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:13:09.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:22+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:13:22.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:33+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:13:33.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:45+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:13:45.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:58+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:13:58.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:10+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:14:10.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:20+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:14:20.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:30+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:14:30.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:40+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:14:40.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:51+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:14:51.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:15:02+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:15:02.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:15:12+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:15:12.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:15:22+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:15:22.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:17:05+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_success",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4624",
+          "logon_type": "10",
+          "extra": {
+            "logon_type_name": "RemoteInteractive (RDP)"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4624, \"IpAddress\": \"203.0.113.99\", \"LogonProcessName\": \"User32\", \"LogonType\": \"10\", \"TargetDomainName\": \"WS-FIN-07\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:17:05.000000Z\", \"WorkstationName\": \"-\"}"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-F160EF2B71",
+      "rule_id": "AUTH-001",
+      "title": "Brute-force password guessing from a single source",
+      "severity": "high",
+      "description": "10 or more failed logins from the same source address within 5 minutes. Typical of automated SSH or RDP password-guessing tools.",
+      "mitre": [
+        "T1110.001"
+      ],
+      "group": {
+        "src_ip": "203.0.113.45"
+      },
+      "first_seen": "2026-12-01T10:02:00+00:00",
+      "last_seen": "2026-12-01T10:04:49+00:00",
+      "event_count": 42,
+      "users": [
+        "admin",
+        "root"
+      ],
+      "src_ips": [
+        "203.0.113.45"
+      ],
+      "hosts": [
+        "web01"
+      ],
+      "response": [
+        "Check whether any login from this source later succeeded (see AUTH-003).",
+        "Block the source address at the firewall or with fail2ban / Windows Firewall.",
+        "Confirm targeted accounts have strong passwords or key/MFA-only access."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-01T10:02:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:02:00 web01 sshd[47168]: Failed password for invalid user admin from 203.0.113.45 port 37525 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:05+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:05 web01 sshd[10954]: Failed password for root from 203.0.113.45 port 38112 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:08+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:08 web01 sshd[1148]: Failed password for root from 203.0.113.45 port 54417 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:11+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:02:11 web01 sshd[9103]: Failed password for invalid user admin from 203.0.113.45 port 44293 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:15+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:15 web01 sshd[44037]: Failed password for root from 203.0.113.45 port 39296 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:18+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:18 web01 sshd[34764]: Failed password for root from 203.0.113.45 port 56712 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:22+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:02:22 web01 sshd[61497]: Failed password for invalid user admin from 203.0.113.45 port 51519 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:26+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:26 web01 sshd[63462]: Failed password for root from 203.0.113.45 port 56705 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:30 web01 sshd[14080]: Failed password for root from 203.0.113.45 port 35737 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:33+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:02:33 web01 sshd[47750]: Failed password for invalid user admin from 203.0.113.45 port 44576 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:36+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:36 web01 sshd[35754]: Failed password for root from 203.0.113.45 port 55752 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:41+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:41 web01 sshd[48451]: Failed password for root from 203.0.113.45 port 34628 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:44+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:02:44 web01 sshd[21770]: Failed password for invalid user admin from 203.0.113.45 port 50985 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:48+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:48 web01 sshd[58379]: Failed password for root from 203.0.113.45 port 43391 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:52+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:02:52 web01 sshd[17684]: Failed password for root from 203.0.113.45 port 34186 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:02:56+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:02:56 web01 sshd[6825]: Failed password for invalid user admin from 203.0.113.45 port 55337 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:01+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:01 web01 sshd[50712]: Failed password for root from 203.0.113.45 port 50496 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:06+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:06 web01 sshd[36124]: Failed password for root from 203.0.113.45 port 41576 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:10+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:03:10 web01 sshd[59036]: Failed password for invalid user admin from 203.0.113.45 port 43339 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:13+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:13 web01 sshd[29063]: Failed password for root from 203.0.113.45 port 37349 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:17+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:17 web01 sshd[43166]: Failed password for root from 203.0.113.45 port 49108 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:22+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:03:22 web01 sshd[25617]: Failed password for invalid user admin from 203.0.113.45 port 52473 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:27+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:27 web01 sshd[2377]: Failed password for root from 203.0.113.45 port 54349 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:31+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:31 web01 sshd[39303]: Failed password for root from 203.0.113.45 port 35181 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:34+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:03:34 web01 sshd[49290]: Failed password for invalid user admin from 203.0.113.45 port 45338 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:38+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:38 web01 sshd[53049]: Failed password for root from 203.0.113.45 port 39574 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:43+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:43 web01 sshd[45319]: Failed password for root from 203.0.113.45 port 48808 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:48+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:03:48 web01 sshd[30681]: Failed password for invalid user admin from 203.0.113.45 port 51205 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:53+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:53 web01 sshd[9369]: Failed password for root from 203.0.113.45 port 52167 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:03:57+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:03:57 web01 sshd[49899]: Failed password for root from 203.0.113.45 port 45172 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:01+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:04:01 web01 sshd[22675]: Failed password for invalid user admin from 203.0.113.45 port 41339 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:04+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:04:04 web01 sshd[43154]: Failed password for root from 203.0.113.45 port 41014 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:09+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:04:09 web01 sshd[47676]: Failed password for root from 203.0.113.45 port 41636 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:14+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:04:14 web01 sshd[41788]: Failed password for invalid user admin from 203.0.113.45 port 36058 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:17+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:04:17 web01 sshd[23807]: Failed password for root from 203.0.113.45 port 37052 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:22+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:04:22 web01 sshd[9455]: Failed password for root from 203.0.113.45 port 46297 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:27+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:04:27 web01 sshd[34048]: Failed password for invalid user admin from 203.0.113.45 port 37772 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:31+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:04:31 web01 sshd[64635]: Failed password for root from 203.0.113.45 port 55669 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:35+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:04:35 web01 sshd[29435]: Failed password for root from 203.0.113.45 port 54686 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:40+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "admin",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 10:04:40 web01 sshd[7111]: Failed password for invalid user admin from 203.0.113.45 port 42694 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:44+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:04:44 web01 sshd[26435]: Failed password for root from 203.0.113.45 port 56566 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T10:04:49+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "root",
+          "src_ip": "203.0.113.45",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 10:04:49 web01 sshd[31001]: Failed password for root from 203.0.113.45 port 49593 ssh2"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-210CEAA084",
+      "rule_id": "AUTH-002",
+      "title": "Password spraying across many accounts",
+      "severity": "high",
+      "description": "Failed logins for 8 or more different accounts from one source within 30 minutes. Spraying uses few attempts per account to stay under lockout thresholds, so per-account counters miss it.",
+      "mitre": [
+        "T1110.003"
+      ],
+      "group": {
+        "src_ip": "198.51.100.23"
+      },
+      "first_seen": "2026-12-01T13:10:00+00:00",
+      "last_seen": "2026-12-01T13:37:30+00:00",
+      "event_count": 12,
+      "users": [
+        "alice",
+        "bob",
+        "carol",
+        "dave",
+        "erin",
+        "frank",
+        "grace",
+        "heidi",
+        "ivan",
+        "judy",
+        "mallory",
+        "oscar"
+      ],
+      "src_ips": [
+        "198.51.100.23"
+      ],
+      "hosts": [
+        "web01"
+      ],
+      "response": [
+        "List every targeted account and check each for a later successful login.",
+        "Block the source and review whether the usernames reveal a leaked user list.",
+        "Enforce MFA for remote access."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-01T13:10:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "alice",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 13:10:00 web01 sshd[5093]: Failed password for alice from 198.51.100.23 port 36121 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:12:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "bob",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 13:12:30 web01 sshd[16362]: Failed password for bob from 198.51.100.23 port 51471 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:15:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "carol",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:15:00 web01 sshd[46896]: Failed password for invalid user carol from 198.51.100.23 port 40355 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:17:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "dave",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:17:30 web01 sshd[49186]: Failed password for invalid user dave from 198.51.100.23 port 33661 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:20:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "erin",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:20:00 web01 sshd[4003]: Failed password for invalid user erin from 198.51.100.23 port 53128 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:22:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "frank",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:22:30 web01 sshd[41328]: Failed password for invalid user frank from 198.51.100.23 port 49877 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:25:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "grace",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:25:00 web01 sshd[58228]: Failed password for invalid user grace from 198.51.100.23 port 55546 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:27:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "heidi",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:27:30 web01 sshd[41419]: Failed password for invalid user heidi from 198.51.100.23 port 37822 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:30:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "ivan",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:30:00 web01 sshd[20493]: Failed password for invalid user ivan from 198.51.100.23 port 40867 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:32:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "judy",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 198.51.100.23 port 42712 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:35:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "mallory",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:35:00 web01 sshd[64249]: Failed password for invalid user mallory from 198.51.100.23 port 42856 ssh2"
+        },
+        {
+          "timestamp": "2026-12-01T13:37:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_failure",
+          "user": "oscar",
+          "src_ip": "198.51.100.23",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "invalid_user": true
+          },
+          "raw": "Dec  1 13:37:30 web01 sshd[50885]: Failed password for invalid user oscar from 198.51.100.23 port 59282 ssh2"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-AA7AD50149",
+      "rule_id": "AUTH-005",
+      "title": "User added to a privileged group",
+      "severity": "high",
+      "description": "An account was added to an administrative group, granting it elevated privileges.",
+      "mitre": [
+        "T1098"
+      ],
+      "group": {
+        "host": "web01"
+      },
+      "first_seen": "2026-12-01T21:51:20+00:00",
+      "last_seen": "2026-12-01T21:51:20+00:00",
+      "event_count": 1,
+      "users": [
+        "sysupdate"
+      ],
+      "src_ips": [],
+      "hosts": [
+        "web01"
+      ],
+      "response": [
+        "Verify the change was approved.",
+        "If not, remove the membership and review the actor that made the change."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-01T21:51:20+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "group_member_added",
+          "user": "sysupdate",
+          "src_ip": null,
+          "ip_scope": "unknown",
+          "event_id": "usermod",
+          "logon_type": null,
+          "extra": {
+            "group": "sudo"
+          },
+          "raw": "Dec  1 21:51:20 web01 usermod[12587]: add 'sysupdate' to group 'sudo'"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-1C4C6CEC9E",
+      "rule_id": "AUTH-001",
+      "title": "Brute-force password guessing from a single source",
+      "severity": "high",
+      "description": "10 or more failed logins from the same source address within 5 minutes. Typical of automated SSH or RDP password-guessing tools.",
+      "mitre": [
+        "T1110.001"
+      ],
+      "group": {
+        "src_ip": "203.0.113.99"
+      },
+      "first_seen": "2026-12-02T02:10:00+00:00",
+      "last_seen": "2026-12-02T02:15:22+00:00",
+      "event_count": 30,
+      "users": [
+        "Administrator",
+        "helpdesk"
+      ],
+      "src_ips": [
+        "203.0.113.99"
+      ],
+      "hosts": [
+        "WS-FIN-07.corp.local"
+      ],
+      "response": [
+        "Check whether any login from this source later succeeded (see AUTH-003).",
+        "Block the source address at the firewall or with fail2ban / Windows Firewall.",
+        "Confirm targeted accounts have strong passwords or key/MFA-only access."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-02T02:10:00+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:10:00.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:11+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:10:11.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:22+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:10:22.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:32+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:10:32.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:43+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:10:43.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:10:55+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:10:55.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:08+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:11:08.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:18+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:11:18.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:29+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:11:29.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:39+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:11:39.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:11:50+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:11:50.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:01+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:01.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:14+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:14.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:27+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:27.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:36+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:36.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:47+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:12:47.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:12:59+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:12:59.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:09+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:13:09.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:22+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:13:22.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:33+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:13:33.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:45+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:13:45.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:13:58+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:13:58.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:10+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:14:10.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:20+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:14:20.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:30+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:14:30.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:40+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "helpdesk",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:14:40.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:14:51+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:14:51.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:15:02+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:15:02.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:15:12+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:15:12.000000Z\"}"
+        },
+        {
+          "timestamp": "2026-12-02T02:15:22+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_failure",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4625",
+          "logon_type": "3",
+          "extra": {
+            "status": "0xC000006D",
+            "sub_status": "0xC000006A",
+            "logon_type_name": "Network"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4625, \"IpAddress\": \"203.0.113.99\", \"LogonType\": \"3\", \"Status\": \"0xC000006D\", \"SubStatus\": \"0xC000006A\", \"TargetDomainName\": \"CORP\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:15:22.000000Z\"}"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-C9390E9B8D",
+      "rule_id": "AUTH-010",
+      "title": "RDP login from an external address",
+      "severity": "high",
+      "description": "A successful Remote Desktop logon (logon type 10) from an internet address. RDP should normally only be reachable through a VPN.",
+      "mitre": [
+        "T1021.001",
+        "T1078"
+      ],
+      "group": {
+        "src_ip": "203.0.113.99"
+      },
+      "first_seen": "2026-12-02T02:17:05+00:00",
+      "last_seen": "2026-12-02T02:17:05+00:00",
+      "event_count": 1,
+      "users": [
+        "Administrator"
+      ],
+      "src_ips": [
+        "203.0.113.99"
+      ],
+      "hosts": [
+        "WS-FIN-07.corp.local"
+      ],
+      "response": [
+        "Confirm whether the session was expected; if not, disconnect it and reset the account.",
+        "Remove direct RDP exposure; require VPN plus MFA."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-02T02:17:05+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_success",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4624",
+          "logon_type": "10",
+          "extra": {
+            "logon_type_name": "RemoteInteractive (RDP)"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4624, \"IpAddress\": \"203.0.113.99\", \"LogonProcessName\": \"User32\", \"LogonType\": \"10\", \"TargetDomainName\": \"WS-FIN-07\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:17:05.000000Z\", \"WorkstationName\": \"-\"}"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-00ECF75B5F",
+      "rule_id": "AUTH-005",
+      "title": "User added to a privileged group",
+      "severity": "high",
+      "description": "An account was added to an administrative group, granting it elevated privileges.",
+      "mitre": [
+        "T1098"
+      ],
+      "group": {
+        "host": "WS-FIN-07.corp.local"
+      },
+      "first_seen": "2026-12-02T02:19:30+00:00",
+      "last_seen": "2026-12-02T02:19:30+00:00",
+      "event_count": 1,
+      "users": [
+        "svc_backup2"
+      ],
+      "src_ips": [],
+      "hosts": [
+        "WS-FIN-07.corp.local"
+      ],
+      "response": [
+        "Verify the change was approved.",
+        "If not, remove the membership and review the actor that made the change."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-02T02:19:30+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "group_member_added",
+          "user": "svc_backup2",
+          "src_ip": null,
+          "ip_scope": "unknown",
+          "event_id": "4732",
+          "logon_type": null,
+          "extra": {
+            "group": "Administrators",
+            "changed_by": "Administrator"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4732, \"MemberName\": \"svc_backup2\", \"MemberSid\": \"S-1-5-21-1111111111-2222222222-3333333333-1013\", \"SubjectUserName\": \"Administrator\", \"TargetUserName\": \"Administrators\", \"TimeCreated\": \"2026-12-02T02:19:30.000000Z\"}"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-80C6364716",
+      "rule_id": "AUTH-006",
+      "title": "Security audit log cleared",
+      "severity": "high",
+      "description": "The Windows Security log was cleared (Event ID 1102). Attackers clear logs to hide their activity; legitimate clearing is rare.",
+      "mitre": [
+        "T1070.001"
+      ],
+      "group": {
+        "host": "WS-FIN-07.corp.local"
+      },
+      "first_seen": "2026-12-02T02:24:00+00:00",
+      "last_seen": "2026-12-02T02:24:00+00:00",
+      "event_count": 1,
+      "users": [
+        "Administrator"
+      ],
+      "src_ips": [],
+      "hosts": [
+        "WS-FIN-07.corp.local"
+      ],
+      "response": [
+        "Preserve any remaining logs and forwarded copies (SIEM) immediately.",
+        "Identify the account that cleared the log and review its recent activity."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-02T02:24:00+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "log_cleared",
+          "user": "Administrator",
+          "src_ip": null,
+          "ip_scope": "unknown",
+          "event_id": "1102",
+          "logon_type": null,
+          "extra": {},
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 1102, \"SubjectUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:24:00.000000Z\"}"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-F29FBBE91E",
+      "rule_id": "AUTH-004",
+      "title": "New local user account created",
+      "severity": "medium",
+      "description": "A local account was created. Legitimate during provisioning, but also a common persistence step after a compromise.",
+      "mitre": [
+        "T1136.001"
+      ],
+      "group": {
+        "host": "DC01.corp.local"
+      },
+      "first_seen": "2026-12-01T09:30:00+00:00",
+      "last_seen": "2026-12-01T09:30:00+00:00",
+      "event_count": 1,
+      "users": [
+        "n.becker"
+      ],
+      "src_ips": [],
+      "hosts": [
+        "DC01.corp.local"
+      ],
+      "response": [
+        "Confirm the account creation against a change ticket.",
+        "If unexpected, disable the account and investigate who created it."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-01T09:30:00+00:00",
+          "source": "windows",
+          "host": "DC01.corp.local",
+          "action": "user_created",
+          "user": "n.becker",
+          "src_ip": null,
+          "ip_scope": "unknown",
+          "event_id": "4720",
+          "logon_type": null,
+          "extra": {
+            "created_by": "it.admin"
+          },
+          "raw": "{\"Computer\": \"DC01.corp.local\", \"EventID\": 4720, \"SubjectUserName\": \"it.admin\", \"TargetUserName\": \"n.becker\", \"TimeCreated\": \"2026-12-01T09:30:00.000000Z\"}"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-43430D8E80",
+      "rule_id": "AUTH-009",
+      "title": "Root shell obtained through sudo",
+      "severity": "medium",
+      "description": "A user ran an interactive root shell via sudo instead of a specific command. Common right after an attacker gains a foothold.",
+      "mitre": [
+        "T1548.003"
+      ],
+      "group": {
+        "user": "deploy"
+      },
+      "first_seen": "2026-12-01T21:50:10+00:00",
+      "last_seen": "2026-12-01T21:50:10+00:00",
+      "event_count": 1,
+      "users": [
+        "deploy"
+      ],
+      "src_ips": [],
+      "hosts": [
+        "web01"
+      ],
+      "response": [
+        "Confirm the user is an administrator who needed a root shell.",
+        "Review the shell history and any changes made during the session."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-01T21:50:10+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "sudo_command",
+          "user": "deploy",
+          "src_ip": null,
+          "ip_scope": "unknown",
+          "event_id": "sudo",
+          "logon_type": null,
+          "extra": {
+            "target": "root",
+            "command": "/bin/bash"
+          },
+          "raw": "Dec  1 21:50:10 web01 sudo[17774]:    deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-BECCA7AB3A",
+      "rule_id": "AUTH-004",
+      "title": "New local user account created",
+      "severity": "medium",
+      "description": "A local account was created. Legitimate during provisioning, but also a common persistence step after a compromise.",
+      "mitre": [
+        "T1136.001"
+      ],
+      "group": {
+        "host": "web01"
+      },
+      "first_seen": "2026-12-01T21:51:00+00:00",
+      "last_seen": "2026-12-01T21:51:00+00:00",
+      "event_count": 1,
+      "users": [
+        "sysupdate"
+      ],
+      "src_ips": [],
+      "hosts": [
+        "web01"
+      ],
+      "response": [
+        "Confirm the account creation against a change ticket.",
+        "If unexpected, disable the account and investigate who created it."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-01T21:51:00+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "user_created",
+          "user": "sysupdate",
+          "src_ip": null,
+          "ip_scope": "unknown",
+          "event_id": "useradd",
+          "logon_type": null,
+          "extra": {},
+          "raw": "Dec  1 21:51:00 web01 useradd[30569]: new user: name=sysupdate, UID=1005, GID=1005, home=/home/sysupdate, shell=/bin/bash, from=/dev/pts/1"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-6318E77C45",
+      "rule_id": "AUTH-008",
+      "title": "Account locked out",
+      "severity": "medium",
+      "description": "An account hit the lockout threshold (Event ID 4740), often a side effect of password guessing.",
+      "mitre": [
+        "T1110"
+      ],
+      "group": {
+        "user": "helpdesk"
+      },
+      "first_seen": "2026-12-02T02:15:33+00:00",
+      "last_seen": "2026-12-02T02:15:33+00:00",
+      "event_count": 1,
+      "users": [
+        "helpdesk"
+      ],
+      "src_ips": [],
+      "hosts": [
+        "DC01.corp.local"
+      ],
+      "response": [
+        "Find the source of the failed attempts before unlocking the account."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-02T02:15:33+00:00",
+          "source": "windows",
+          "host": "DC01.corp.local",
+          "action": "account_lockout",
+          "user": "helpdesk",
+          "src_ip": null,
+          "ip_scope": "unknown",
+          "event_id": "4740",
+          "logon_type": null,
+          "extra": {},
+          "raw": "{\"Computer\": \"DC01.corp.local\", \"EventID\": 4740, \"SubjectUserName\": \"DC01$\", \"TargetDomainName\": \"WS-FIN-07\", \"TargetUserName\": \"helpdesk\", \"TimeCreated\": \"2026-12-02T02:15:33.000000Z\"}"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-2C8607EA2E",
+      "rule_id": "AUTH-004",
+      "title": "New local user account created",
+      "severity": "medium",
+      "description": "A local account was created. Legitimate during provisioning, but also a common persistence step after a compromise.",
+      "mitre": [
+        "T1136.001"
+      ],
+      "group": {
+        "host": "WS-FIN-07.corp.local"
+      },
+      "first_seen": "2026-12-02T02:19:00+00:00",
+      "last_seen": "2026-12-02T02:19:00+00:00",
+      "event_count": 1,
+      "users": [
+        "svc_backup2"
+      ],
+      "src_ips": [],
+      "hosts": [
+        "WS-FIN-07.corp.local"
+      ],
+      "response": [
+        "Confirm the account creation against a change ticket.",
+        "If unexpected, disable the account and investigate who created it."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-02T02:19:00+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "user_created",
+          "user": "svc_backup2",
+          "src_ip": null,
+          "ip_scope": "unknown",
+          "event_id": "4720",
+          "logon_type": null,
+          "extra": {
+            "created_by": "Administrator"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4720, \"SubjectUserName\": \"Administrator\", \"TargetUserName\": \"svc_backup2\", \"TimeCreated\": \"2026-12-02T02:19:00.000000Z\"}"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-DB907B5FA0",
+      "rule_id": "AUTH-007",
+      "title": "Successful interactive login outside business hours",
+      "severity": "low",
+      "description": "A user logged in outside 06:00-20:00 UTC. Low severity on its own; useful context when it coincides with other alerts.",
+      "mitre": [
+        "T1078"
+      ],
+      "group": {
+        "user": "deploy"
+      },
+      "first_seen": "2026-12-01T21:49:30+00:00",
+      "last_seen": "2026-12-01T21:49:30+00:00",
+      "event_count": 1,
+      "users": [
+        "deploy"
+      ],
+      "src_ips": [
+        "192.0.2.77"
+      ],
+      "hosts": [
+        "web01"
+      ],
+      "response": [
+        "Check with the user or their manager whether the login was expected."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-01T21:49:30+00:00",
+          "source": "linux",
+          "host": "web01",
+          "action": "login_success",
+          "user": "deploy",
+          "src_ip": "192.0.2.77",
+          "ip_scope": "external",
+          "event_id": "sshd",
+          "logon_type": null,
+          "extra": {
+            "method": "password"
+          },
+          "raw": "Dec  1 21:49:30 web01 sshd[23319]: Accepted password for deploy from 192.0.2.77 port 52045 ssh2"
+        }
+      ]
+    },
+    {
+      "alert_id": "ALR-C11BEB790E",
+      "rule_id": "AUTH-007",
+      "title": "Successful interactive login outside business hours",
+      "severity": "low",
+      "description": "A user logged in outside 06:00-20:00 UTC. Low severity on its own; useful context when it coincides with other alerts.",
+      "mitre": [
+        "T1078"
+      ],
+      "group": {
+        "user": "Administrator"
+      },
+      "first_seen": "2026-12-02T02:17:05+00:00",
+      "last_seen": "2026-12-02T02:17:05+00:00",
+      "event_count": 1,
+      "users": [
+        "Administrator"
+      ],
+      "src_ips": [
+        "203.0.113.99"
+      ],
+      "hosts": [
+        "WS-FIN-07.corp.local"
+      ],
+      "response": [
+        "Check with the user or their manager whether the login was expected."
+      ],
+      "evidence": [
+        {
+          "timestamp": "2026-12-02T02:17:05+00:00",
+          "source": "windows",
+          "host": "WS-FIN-07.corp.local",
+          "action": "login_success",
+          "user": "Administrator",
+          "src_ip": "203.0.113.99",
+          "ip_scope": "external",
+          "event_id": "4624",
+          "logon_type": "10",
+          "extra": {
+            "logon_type_name": "RemoteInteractive (RDP)"
+          },
+          "raw": "{\"Computer\": \"WS-FIN-07.corp.local\", \"EventID\": 4624, \"IpAddress\": \"203.0.113.99\", \"LogonProcessName\": \"User32\", \"LogonType\": \"10\", \"TargetDomainName\": \"WS-FIN-07\", \"TargetUserName\": \"Administrator\", \"TimeCreated\": \"2026-12-02T02:17:05.000000Z\", \"WorkstationName\": \"-\"}"
+        }
+      ]
+    }
+  ]
+}

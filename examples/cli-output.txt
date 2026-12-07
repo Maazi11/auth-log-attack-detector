@@ -1,0 +1,19 @@
+Parsed 294 security events, 10 rules loaded.
+Alerts: 16  critical=2  high=7  medium=5  low=2
+  [CRITICAL] AUTH-003 Successful login after repeated failures (possible compromised credentials)  (10 events, first 2026-12-01 21:47:00 UTC)
+  [CRITICAL] AUTH-003 Successful login after repeated failures (possible compromised credentials)  (31 events, first 2026-12-02 02:10:00 UTC)
+  [HIGH    ] AUTH-001 Brute-force password guessing from a single source  (42 events, first 2026-12-01 10:02:00 UTC)
+  [HIGH    ] AUTH-002 Password spraying across many accounts  (12 events, first 2026-12-01 13:10:00 UTC)
+  [HIGH    ] AUTH-005 User added to a privileged group  (1 events, first 2026-12-01 21:51:20 UTC)
+  [HIGH    ] AUTH-001 Brute-force password guessing from a single source  (30 events, first 2026-12-02 02:10:00 UTC)
+  [HIGH    ] AUTH-010 RDP login from an external address  (1 events, first 2026-12-02 02:17:05 UTC)
+  [HIGH    ] AUTH-005 User added to a privileged group  (1 events, first 2026-12-02 02:19:30 UTC)
+  [HIGH    ] AUTH-006 Security audit log cleared  (1 events, first 2026-12-02 02:24:00 UTC)
+  [MEDIUM  ] AUTH-004 New local user account created  (1 events, first 2026-12-01 09:30:00 UTC)
+  [MEDIUM  ] AUTH-009 Root shell obtained through sudo  (1 events, first 2026-12-01 21:50:10 UTC)
+  [MEDIUM  ] AUTH-004 New local user account created  (1 events, first 2026-12-01 21:51:00 UTC)
+  [MEDIUM  ] AUTH-008 Account locked out  (1 events, first 2026-12-02 02:15:33 UTC)
+  [MEDIUM  ] AUTH-004 New local user account created  (1 events, first 2026-12-02 02:19:00 UTC)
+  [LOW     ] AUTH-007 Successful interactive login outside business hours  (1 events, first 2026-12-01 21:49:30 UTC)
+  [LOW     ] AUTH-007 Successful interactive login outside business hours  (1 events, first 2026-12-02 02:17:05 UTC)
+Reports written to examples/sample-report/
