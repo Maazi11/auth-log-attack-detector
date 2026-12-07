@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-07T18:42:08+00:00",
+    "generated_at": "2026-12-07T19:54:39+00:00",
     "tool_version": "0.1.0",
     "events_analyzed": 294,
     "events_by_source": {
@@ -91,6 +91,68 @@
       {
         "ip": "198.51.100.23",
         "alerts": 1
+      }
+    ],
+    "event_categories": [
+      {
+        "source": "linux",
+        "action": "login_success",
+        "events": 80
+      },
+      {
+        "source": "linux",
+        "action": "login_failure",
+        "events": 75
+      },
+      {
+        "source": "linux",
+        "action": "invalid_user",
+        "events": 24
+      },
+      {
+        "source": "linux",
+        "action": "sudo_command",
+        "events": 14
+      },
+      {
+        "source": "linux",
+        "action": "user_created",
+        "events": 1
+      },
+      {
+        "source": "linux",
+        "action": "group_member_added",
+        "events": 1
+      },
+      {
+        "source": "windows",
+        "action": "login_success",
+        "events": 59
+      },
+      {
+        "source": "windows",
+        "action": "login_failure",
+        "events": 35
+      },
+      {
+        "source": "windows",
+        "action": "user_created",
+        "events": 2
+      },
+      {
+        "source": "windows",
+        "action": "account_lockout",
+        "events": 1
+      },
+      {
+        "source": "windows",
+        "action": "group_member_added",
+        "events": 1
+      },
+      {
+        "source": "windows",
+        "action": "log_cleared",
+        "events": 1
       }
     ]
   },

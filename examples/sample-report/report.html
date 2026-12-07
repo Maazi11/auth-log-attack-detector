@@ -29,13 +29,17 @@
   summary { cursor:pointer; font-weight:600; }
   pre { background:#0b1118; border:1px solid var(--line); padding:10px; border-radius:6px; overflow-x:auto; font-size:12px; white-space: pre-wrap; word-break: break-all; }
   ul { margin: 6px 0 0 18px; padding:0; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  .chip { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:14px; padding:4px 12px; font-size:12px; cursor:pointer; text-transform:capitalize; }
+  .chip.active { border-color:#6cb6ff; color:#6cb6ff; }
+  #q { flex:1; min-width:220px; background:#0b1118; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; }
   footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Authentication Threat Detection Report</h1>
-  <div class="muted">Generated 2026-12-07T18:42:09+00:00 · auth-log-attack-detector v0.1.0 · times in UTC</div>
+  <div class="muted">Generated 2026-12-07T19:54:39+00:00 · auth-log-attack-detector v0.1.0 · times in UTC</div>
 
   <div class="tiles">
     <div class="tile"><div class="k">Events analyzed</div><div class="v">294</div></div>
@@ -58,11 +62,16 @@
   
 
   <h2>Alerts</h2>
-  <table>
+  <div class="filters">
+    <button class="chip active" data-sev="all">All</button>
+    <button class="chip" data-sev="critical">critical (2)</button><button class="chip" data-sev="high">high (7)</button><button class="chip" data-sev="medium">medium (5)</button><button class="chip" data-sev="low">low (2)</button>
+    <input id="q" type="search" placeholder="Filter by IP, user, rule or technique…">
+  </div>
+  <table id="alerts">
     <thead><tr><th>Severity</th><th>Rule</th><th>Title</th><th>First seen</th><th>Events</th><th>Source IPs</th><th>Users</th><th>ATT&amp;CK</th></tr></thead>
     <tbody>
     
-      <tr>
+      <tr data-sev="critical">
         <td><span class="sev critical">critical</span></td>
         <td>AUTH-003</td>
         <td>Successful login after repeated failures (possible compromised credentials)</td>
@@ -73,7 +82,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1110/">T1110</a>, <a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="critical">
         <td><span class="sev critical">critical</span></td>
         <td>AUTH-003</td>
         <td>Successful login after repeated failures (possible compromised credentials)</td>
@@ -84,7 +93,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1110/">T1110</a>, <a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="high">
         <td><span class="sev high">high</span></td>
         <td>AUTH-001</td>
         <td>Brute-force password guessing from a single source</td>
@@ -95,7 +104,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1110/001/">T1110.001</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="high">
         <td><span class="sev high">high</span></td>
         <td>AUTH-002</td>
         <td>Password spraying across many accounts</td>
@@ -106,7 +115,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1110/003/">T1110.003</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="high">
         <td><span class="sev high">high</span></td>
         <td>AUTH-005</td>
         <td>User added to a privileged group</td>
@@ -117,7 +126,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1098/">T1098</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="high">
         <td><span class="sev high">high</span></td>
         <td>AUTH-001</td>
         <td>Brute-force password guessing from a single source</td>
@@ -128,7 +137,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1110/001/">T1110.001</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="high">
         <td><span class="sev high">high</span></td>
         <td>AUTH-010</td>
         <td>RDP login from an external address</td>
@@ -139,7 +148,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1021/001/">T1021.001</a>, <a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="high">
         <td><span class="sev high">high</span></td>
         <td>AUTH-005</td>
         <td>User added to a privileged group</td>
@@ -150,7 +159,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1098/">T1098</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="high">
         <td><span class="sev high">high</span></td>
         <td>AUTH-006</td>
         <td>Security audit log cleared</td>
@@ -161,7 +170,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1070/001/">T1070.001</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="medium">
         <td><span class="sev medium">medium</span></td>
         <td>AUTH-004</td>
         <td>New local user account created</td>
@@ -172,7 +181,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1136/001/">T1136.001</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="medium">
         <td><span class="sev medium">medium</span></td>
         <td>AUTH-009</td>
         <td>Root shell obtained through sudo</td>
@@ -183,7 +192,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1548/003/">T1548.003</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="medium">
         <td><span class="sev medium">medium</span></td>
         <td>AUTH-004</td>
         <td>New local user account created</td>
@@ -194,7 +203,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1136/001/">T1136.001</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="medium">
         <td><span class="sev medium">medium</span></td>
         <td>AUTH-008</td>
         <td>Account locked out</td>
@@ -205,7 +214,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1110/">T1110</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="medium">
         <td><span class="sev medium">medium</span></td>
         <td>AUTH-004</td>
         <td>New local user account created</td>
@@ -216,7 +225,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1136/001/">T1136.001</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="low">
         <td><span class="sev low">low</span></td>
         <td>AUTH-007</td>
         <td>Successful interactive login outside business hours</td>
@@ -227,7 +236,7 @@
         <td><a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td>
       </tr>
     
-      <tr>
+      <tr data-sev="low">
         <td><span class="sev low">low</span></td>
         <td>AUTH-007</td>
         <td>Successful interactive login outside business hours</td>
@@ -238,6 +247,14 @@
         <td><a href="https://attack.mitre.org/techniques/T1078/">T1078</a></td>
       </tr>
     
+    </tbody>
+  </table>
+
+  <h2>Event categories</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Normalized action</th><th>Events</th></tr></thead>
+    <tbody>
+    <tr><td>linux</td><td>login_success</td><td>80</td></tr><tr><td>linux</td><td>login_failure</td><td>75</td></tr><tr><td>linux</td><td>invalid_user</td><td>24</td></tr><tr><td>linux</td><td>sudo_command</td><td>14</td></tr><tr><td>linux</td><td>user_created</td><td>1</td></tr><tr><td>linux</td><td>group_member_added</td><td>1</td></tr><tr><td>windows</td><td>login_success</td><td>59</td></tr><tr><td>windows</td><td>login_failure</td><td>35</td></tr><tr><td>windows</td><td>user_created</td><td>2</td></tr><tr><td>windows</td><td>account_lockout</td><td>1</td></tr><tr><td>windows</td><td>group_member_added</td><td>1</td></tr><tr><td>windows</td><td>log_cleared</td><td>1</td></tr>
     </tbody>
   </table>
 
@@ -294,16 +311,16 @@ Dec  1 21:49:30 web01 sshd[23319]: Accepted password for deploy from 192.0.2.77 
     <p class="muted">Hosts: WS-FIN-07.corp.local · 2026-12-02 02:10:00 → 2026-12-02 02:17:05 · 31 events</p>
     <strong>Recommended response</strong><ul><li>Treat as an incident. Disable or reset the account that logged in.</li><li>Review everything the session did afterwards (sudo, new users, group changes).</li><li>Isolate the host if follow-on activity is found.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 31)</p>
-    <pre>{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "helpdesk", "TimeCreated": "2026-12-02T02:10:00.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:10:11.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:10:22.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:10:32.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:10:43.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "helpdesk", "TimeCreated": "2026-12-02T02:10:55.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:11:08.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:11:18.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:11:29.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:11:39.000000Z"}
+    <pre>{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;helpdesk&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:00.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:11.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:22.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:32.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:43.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;helpdesk&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:55.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:11:08.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:11:18.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:11:29.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:11:39.000000Z&#34;}
 </pre>
   </details>
   
@@ -351,7 +368,7 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: web01 · 2026-12-01 21:51:20 → 2026-12-01 21:51:20 · 1 events</p>
     <strong>Recommended response</strong><ul><li>Verify the change was approved.</li><li>If not, remove the membership and review the actor that made the change.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 1)</p>
-    <pre>Dec  1 21:51:20 web01 usermod[12587]: add 'sysupdate' to group 'sudo'
+    <pre>Dec  1 21:51:20 web01 usermod[12587]: add &#39;sysupdate&#39; to group &#39;sudo&#39;
 </pre>
   </details>
   
@@ -361,16 +378,16 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: WS-FIN-07.corp.local · 2026-12-02 02:10:00 → 2026-12-02 02:15:22 · 30 events</p>
     <strong>Recommended response</strong><ul><li>Check whether any login from this source later succeeded (see AUTH-003).</li><li>Block the source address at the firewall or with fail2ban / Windows Firewall.</li><li>Confirm targeted accounts have strong passwords or key/MFA-only access.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 30)</p>
-    <pre>{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "helpdesk", "TimeCreated": "2026-12-02T02:10:00.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:10:11.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:10:22.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:10:32.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:10:43.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "helpdesk", "TimeCreated": "2026-12-02T02:10:55.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:11:08.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:11:18.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:11:29.000000Z"}
-{"Computer": "WS-FIN-07.corp.local", "EventID": 4625, "IpAddress": "203.0.113.99", "LogonType": "3", "Status": "0xC000006D", "SubStatus": "0xC000006A", "TargetDomainName": "CORP", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:11:39.000000Z"}
+    <pre>{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;helpdesk&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:00.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:11.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:22.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:32.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:43.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;helpdesk&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:10:55.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:11:08.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:11:18.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:11:29.000000Z&#34;}
+{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4625, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonType&#34;: &#34;3&#34;, &#34;Status&#34;: &#34;0xC000006D&#34;, &#34;SubStatus&#34;: &#34;0xC000006A&#34;, &#34;TargetDomainName&#34;: &#34;CORP&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:11:39.000000Z&#34;}
 </pre>
   </details>
   
@@ -380,7 +397,7 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: WS-FIN-07.corp.local · 2026-12-02 02:17:05 → 2026-12-02 02:17:05 · 1 events</p>
     <strong>Recommended response</strong><ul><li>Confirm whether the session was expected; if not, disconnect it and reset the account.</li><li>Remove direct RDP exposure; require VPN plus MFA.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 1)</p>
-    <pre>{"Computer": "WS-FIN-07.corp.local", "EventID": 4624, "IpAddress": "203.0.113.99", "LogonProcessName": "User32", "LogonType": "10", "TargetDomainName": "WS-FIN-07", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:17:05.000000Z", "WorkstationName": "-"}
+    <pre>{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4624, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonProcessName&#34;: &#34;User32&#34;, &#34;LogonType&#34;: &#34;10&#34;, &#34;TargetDomainName&#34;: &#34;WS-FIN-07&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:17:05.000000Z&#34;, &#34;WorkstationName&#34;: &#34;-&#34;}
 </pre>
   </details>
   
@@ -390,7 +407,7 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: WS-FIN-07.corp.local · 2026-12-02 02:19:30 → 2026-12-02 02:19:30 · 1 events</p>
     <strong>Recommended response</strong><ul><li>Verify the change was approved.</li><li>If not, remove the membership and review the actor that made the change.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 1)</p>
-    <pre>{"Computer": "WS-FIN-07.corp.local", "EventID": 4732, "MemberName": "svc_backup2", "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1013", "SubjectUserName": "Administrator", "TargetUserName": "Administrators", "TimeCreated": "2026-12-02T02:19:30.000000Z"}
+    <pre>{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4732, &#34;MemberName&#34;: &#34;svc_backup2&#34;, &#34;MemberSid&#34;: &#34;S-1-5-21-1111111111-2222222222-3333333333-1013&#34;, &#34;SubjectUserName&#34;: &#34;Administrator&#34;, &#34;TargetUserName&#34;: &#34;Administrators&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:19:30.000000Z&#34;}
 </pre>
   </details>
   
@@ -400,7 +417,7 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: WS-FIN-07.corp.local · 2026-12-02 02:24:00 → 2026-12-02 02:24:00 · 1 events</p>
     <strong>Recommended response</strong><ul><li>Preserve any remaining logs and forwarded copies (SIEM) immediately.</li><li>Identify the account that cleared the log and review its recent activity.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 1)</p>
-    <pre>{"Computer": "WS-FIN-07.corp.local", "EventID": 1102, "SubjectUserName": "Administrator", "TimeCreated": "2026-12-02T02:24:00.000000Z"}
+    <pre>{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 1102, &#34;SubjectUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:24:00.000000Z&#34;}
 </pre>
   </details>
   
@@ -410,7 +427,7 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: DC01.corp.local · 2026-12-01 09:30:00 → 2026-12-01 09:30:00 · 1 events</p>
     <strong>Recommended response</strong><ul><li>Confirm the account creation against a change ticket.</li><li>If unexpected, disable the account and investigate who created it.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 1)</p>
-    <pre>{"Computer": "DC01.corp.local", "EventID": 4720, "SubjectUserName": "it.admin", "TargetUserName": "n.becker", "TimeCreated": "2026-12-01T09:30:00.000000Z"}
+    <pre>{&#34;Computer&#34;: &#34;DC01.corp.local&#34;, &#34;EventID&#34;: 4720, &#34;SubjectUserName&#34;: &#34;it.admin&#34;, &#34;TargetUserName&#34;: &#34;n.becker&#34;, &#34;TimeCreated&#34;: &#34;2026-12-01T09:30:00.000000Z&#34;}
 </pre>
   </details>
   
@@ -440,7 +457,7 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: DC01.corp.local · 2026-12-02 02:15:33 → 2026-12-02 02:15:33 · 1 events</p>
     <strong>Recommended response</strong><ul><li>Find the source of the failed attempts before unlocking the account.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 1)</p>
-    <pre>{"Computer": "DC01.corp.local", "EventID": 4740, "SubjectUserName": "DC01$", "TargetDomainName": "WS-FIN-07", "TargetUserName": "helpdesk", "TimeCreated": "2026-12-02T02:15:33.000000Z"}
+    <pre>{&#34;Computer&#34;: &#34;DC01.corp.local&#34;, &#34;EventID&#34;: 4740, &#34;SubjectUserName&#34;: &#34;DC01$&#34;, &#34;TargetDomainName&#34;: &#34;WS-FIN-07&#34;, &#34;TargetUserName&#34;: &#34;helpdesk&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:15:33.000000Z&#34;}
 </pre>
   </details>
   
@@ -450,7 +467,7 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: WS-FIN-07.corp.local · 2026-12-02 02:19:00 → 2026-12-02 02:19:00 · 1 events</p>
     <strong>Recommended response</strong><ul><li>Confirm the account creation against a change ticket.</li><li>If unexpected, disable the account and investigate who created it.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 1)</p>
-    <pre>{"Computer": "WS-FIN-07.corp.local", "EventID": 4720, "SubjectUserName": "Administrator", "TargetUserName": "svc_backup2", "TimeCreated": "2026-12-02T02:19:00.000000Z"}
+    <pre>{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4720, &#34;SubjectUserName&#34;: &#34;Administrator&#34;, &#34;TargetUserName&#34;: &#34;svc_backup2&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:19:00.000000Z&#34;}
 </pre>
   </details>
   
@@ -470,12 +487,33 @@ Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 19
     <p class="muted">Hosts: WS-FIN-07.corp.local · 2026-12-02 02:17:05 → 2026-12-02 02:17:05 · 1 events</p>
     <strong>Recommended response</strong><ul><li>Check with the user or their manager whether the login was expected.</li></ul>
     <p><strong>Evidence</strong> (first 10 of 1)</p>
-    <pre>{"Computer": "WS-FIN-07.corp.local", "EventID": 4624, "IpAddress": "203.0.113.99", "LogonProcessName": "User32", "LogonType": "10", "TargetDomainName": "WS-FIN-07", "TargetUserName": "Administrator", "TimeCreated": "2026-12-02T02:17:05.000000Z", "WorkstationName": "-"}
+    <pre>{&#34;Computer&#34;: &#34;WS-FIN-07.corp.local&#34;, &#34;EventID&#34;: 4624, &#34;IpAddress&#34;: &#34;203.0.113.99&#34;, &#34;LogonProcessName&#34;: &#34;User32&#34;, &#34;LogonType&#34;: &#34;10&#34;, &#34;TargetDomainName&#34;: &#34;WS-FIN-07&#34;, &#34;TargetUserName&#34;: &#34;Administrator&#34;, &#34;TimeCreated&#34;: &#34;2026-12-02T02:17:05.000000Z&#34;, &#34;WorkstationName&#34;: &#34;-&#34;}
 </pre>
   </details>
   
 
   <footer>Detections are heuristic and tuned for the bundled synthetic dataset; validate thresholds against your own baseline before relying on them.</footer>
 </main>
+<script>
+(function () {
+  var sev = "all", q = document.getElementById("q");
+  function apply() {
+    var text = (q.value || "").toLowerCase();
+    document.querySelectorAll("#alerts tbody tr").forEach(function (r) {
+      var ok = (sev === "all" || r.dataset.sev === sev) && (!text || r.textContent.toLowerCase().indexOf(text) > -1);
+      r.style.display = ok ? "" : "none";
+    });
+  }
+  document.querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      sev = c.dataset.sev;
+      document.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("active"); });
+      c.classList.add("active");
+      apply();
+    });
+  });
+  q.addEventListener("input", apply);
+})();
+</script>
 </body>
 </html>

@@ -214,10 +214,10 @@ substring checks (`command__contains: /bin/bash`) and negation (`not_user: svc_b
 pytest -v
 ```
 
-47 tests cover the parsers (syslog and RFC 3339 timestamps, timezone conversion,
+49 tests cover the parsers (syslog and RFC 3339 timestamps, timezone conversion,
 Windows group-membership edge cases, malformed input), the engine (thresholds,
 window expiry, burst de-duplication, distinct counting, sequence ordering, rule
-validation) and an end-to-end check against the ground truth. GitHub Actions runs
+validation), an end-to-end check against the ground truth, and an HTML-injection test proving that hostile log content is escaped in the report. GitHub Actions runs
 the suite on Python 3.10 and 3.12, verifies the dataset generator is reproducible
 and uploads the generated report as a build artifact.
 
@@ -255,8 +255,9 @@ and uploads the generated report as a build artifact.
 * RFC 5737 – IPv4 address blocks reserved for documentation
 * Resource discovery via [okhosting/awesome-cyber-security](https://github.com/okhosting/awesome-cyber-security)
 
-No code was copied from other projects. Rule format and approach are my own,
-inspired by the concepts above.
+No code was copied from other projects; the rule format is inspired by the concepts above.
+
+Parts of this project were developed with AI assistance.
 
 ## License
 

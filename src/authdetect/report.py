@@ -39,6 +39,10 @@ def summarize(alerts: list[Alert], events: list[AuthEvent]) -> dict[str, Any]:
             for t, n in techniques.most_common()
         ],
         "top_source_ips": [{"ip": ip, "alerts": n} for ip, n in attackers.most_common(10)],
+        "event_categories": [
+            {"source": src, "action": act, "events": n}
+            for (src, act), n in sorted(Counter((e.source, e.action) for e in events).items(), key=lambda kv: (kv[0][0], -kv[1]))
+        ],
     }
 
 
@@ -146,7 +150,7 @@ def timeline_png(alerts: list[Alert], events: list[AuthEvent]) -> bytes | None:
 
 
 def write_html(path: Path, alerts: list[Alert], events: list[AuthEvent], chart_path: Path | None = None) -> None:
-    env = Environment(loader=PackageLoader("authdetect", "templates"), autoescape=select_autoescape(["html"]))
+    env = Environment(loader=PackageLoader("authdetect", "templates"), autoescape=select_autoescape(["html", "j2"]))
     template = env.get_template("report.html.j2")
     png = timeline_png(alerts, events)
     if png and chart_path:

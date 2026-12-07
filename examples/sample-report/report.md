@@ -1,6 +1,6 @@
 # Authentication Threat Detection Report
 
-Generated 2026-12-07T18:42:08+00:00 by auth-log-attack-detector v0.1.0.
+Generated 2026-12-07T19:54:39+00:00 by auth-log-attack-detector v0.1.0.
 
 - Events analyzed: **294** (linux: 195, windows: 99)
 - Time range (UTC): 2026-12-01T00:01:00+00:00 to 2026-12-02T02:24:00+00:00

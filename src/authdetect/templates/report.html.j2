@@ -29,6 +29,10 @@
   summary { cursor:pointer; font-weight:600; }
   pre { background:#0b1118; border:1px solid var(--line); padding:10px; border-radius:6px; overflow-x:auto; font-size:12px; white-space: pre-wrap; word-break: break-all; }
   ul { margin: 6px 0 0 18px; padding:0; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+  .chip { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:14px; padding:4px 12px; font-size:12px; cursor:pointer; text-transform:capitalize; }
+  .chip.active { border-color:#6cb6ff; color:#6cb6ff; }
+  #q { flex:1; min-width:220px; background:#0b1118; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; }
   footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
 </style>
 </head>
@@ -52,11 +56,16 @@
   {% endif %}
 
   <h2>Alerts</h2>
-  <table>
+  <div class="filters">
+    <button class="chip active" data-sev="all">All</button>
+    {% for sev, n in summary.alerts_by_severity.items() if n %}<button class="chip" data-sev="{{ sev }}">{{ sev }} ({{ n }})</button>{% endfor %}
+    <input id="q" type="search" placeholder="Filter by IP, user, rule or technique…">
+  </div>
+  <table id="alerts">
     <thead><tr><th>Severity</th><th>Rule</th><th>Title</th><th>First seen</th><th>Events</th><th>Source IPs</th><th>Users</th><th>ATT&amp;CK</th></tr></thead>
     <tbody>
     {% for a in alerts %}
-      <tr>
+      <tr data-sev="{{ a.severity }}">
         <td><span class="sev {{ a.severity }}">{{ a.severity }}</span></td>
         <td>{{ a.rule_id }}</td>
         <td>{{ a.title }}</td>
@@ -67,6 +76,14 @@
         <td>{% for t in a.mitre %}<a href="{{ mitre_url(t) }}">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td>
       </tr>
     {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Event categories</h2>
+  <table>
+    <thead><tr><th>Source</th><th>Normalized action</th><th>Events</th></tr></thead>
+    <tbody>
+    {% for c in summary.event_categories %}<tr><td>{{ c.source }}</td><td>{{ c.action }}</td><td>{{ c.events }}</td></tr>{% endfor %}
     </tbody>
   </table>
 
@@ -95,5 +112,26 @@
 
   <footer>Detections are heuristic and tuned for the bundled synthetic dataset; validate thresholds against your own baseline before relying on them.</footer>
 </main>
+<script>
+(function () {
+  var sev = "all", q = document.getElementById("q");
+  function apply() {
+    var text = (q.value || "").toLowerCase();
+    document.querySelectorAll("#alerts tbody tr").forEach(function (r) {
+      var ok = (sev === "all" || r.dataset.sev === sev) && (!text || r.textContent.toLowerCase().indexOf(text) > -1);
+      r.style.display = ok ? "" : "none";
+    });
+  }
+  document.querySelectorAll(".chip").forEach(function (c) {
+    c.addEventListener("click", function () {
+      sev = c.dataset.sev;
+      document.querySelectorAll(".chip").forEach(function (x) { x.classList.remove("active"); });
+      c.classList.add("active");
+      apply();
+    });
+  });
+  q.addEventListener("input", apply);
+})();
+</script>
 </body>
 </html>
