@@ -1,0 +1,117 @@
+{
+  "seed": 1337,
+  "expected_alerts": [
+    {
+      "scenario": "S1 SSH brute force (no success)",
+      "rule_id": "AUTH-001",
+      "key": {
+        "src_ip": "203.0.113.45"
+      }
+    },
+    {
+      "scenario": "S2 SSH password spray",
+      "rule_id": "AUTH-002",
+      "key": {
+        "src_ip": "198.51.100.23"
+      }
+    },
+    {
+      "scenario": "S3 SSH brute force success",
+      "rule_id": "AUTH-003",
+      "key": {
+        "src_ip": "192.0.2.77"
+      }
+    },
+    {
+      "scenario": "S3 off-hours login",
+      "rule_id": "AUTH-007",
+      "key": {
+        "user": "deploy"
+      }
+    },
+    {
+      "scenario": "S3 sudo root shell",
+      "rule_id": "AUTH-009",
+      "key": {
+        "user": "deploy"
+      }
+    },
+    {
+      "scenario": "S3 backdoor account",
+      "rule_id": "AUTH-004",
+      "key": {
+        "host": "web01"
+      }
+    },
+    {
+      "scenario": "S3 backdoor added to sudo",
+      "rule_id": "AUTH-005",
+      "key": {
+        "host": "web01"
+      }
+    },
+    {
+      "scenario": "S4 RDP brute force",
+      "rule_id": "AUTH-001",
+      "key": {
+        "src_ip": "203.0.113.99"
+      }
+    },
+    {
+      "scenario": "S4 RDP brute force success",
+      "rule_id": "AUTH-003",
+      "key": {
+        "src_ip": "203.0.113.99"
+      }
+    },
+    {
+      "scenario": "S4 external RDP logon",
+      "rule_id": "AUTH-010",
+      "key": {
+        "src_ip": "203.0.113.99"
+      }
+    },
+    {
+      "scenario": "S4 off-hours login",
+      "rule_id": "AUTH-007",
+      "key": {
+        "user": "Administrator"
+      }
+    },
+    {
+      "scenario": "S4 account lockout",
+      "rule_id": "AUTH-008",
+      "key": {
+        "user": "helpdesk"
+      }
+    },
+    {
+      "scenario": "S4 backdoor account",
+      "rule_id": "AUTH-004",
+      "key": {
+        "host": "WS-FIN-07.corp.local"
+      }
+    },
+    {
+      "scenario": "S4 backdoor added to Administrators",
+      "rule_id": "AUTH-005",
+      "key": {
+        "host": "WS-FIN-07.corp.local"
+      }
+    },
+    {
+      "scenario": "S4 security log cleared",
+      "rule_id": "AUTH-006",
+      "key": {
+        "host": "WS-FIN-07.corp.local"
+      }
+    },
+    {
+      "scenario": "B1 legitimate provisioning (benign true positive)",
+      "rule_id": "AUTH-004",
+      "key": {
+        "host": "DC01.corp.local"
+      }
+    }
+  ]
+}

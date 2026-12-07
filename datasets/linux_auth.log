@@ -1,0 +1,195 @@
+Dec  1 07:00:05 web01 sshd[31106]: Accepted publickey for svc_monitor from 10.0.0.5 port 35701 ssh2
+Dec  1 07:00:07 web01 sshd[45455]: Accepted password for bob from 10.0.0.22 port 34107 ssh2
+Dec  1 07:14:04 web01 sshd[6845]: Accepted password for bob from 10.0.0.22 port 34621 ssh2
+Dec  1 07:18:43 web01 sshd[7854]: Accepted publickey for deploy from 10.0.0.15 port 39224 ssh2
+Dec  1 07:22:46 web01 sshd[11638]: Accepted publickey for deploy from 10.0.0.15 port 39085 ssh2
+Dec  1 07:30:05 web01 sshd[45140]: Accepted publickey for svc_monitor from 10.0.0.5 port 51939 ssh2
+Dec  1 07:40:34 web01 sshd[39086]: Accepted password for alice from 10.0.0.21 port 49292 ssh2
+Dec  1 07:42:34 web01 sudo[44712]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/tail /var/log/nginx/error.log
+Dec  1 07:55:05 web01 sshd[49267]: Accepted password for alice from 10.0.0.21 port 55824 ssh2
+Dec  1 07:58:35 web01 sshd[23886]: Accepted password for bob from 10.0.0.22 port 46761 ssh2
+Dec  1 08:00:05 web01 sshd[51581]: Accepted publickey for svc_monitor from 10.0.0.5 port 60850 ssh2
+Dec  1 08:20:41 web01 sshd[18892]: Failed password for alice from 10.0.0.21 port 44594 ssh2
+Dec  1 08:20:51 web01 sshd[25814]: Accepted password for alice from 10.0.0.21 port 51783 ssh2
+Dec  1 08:22:51 web01 sudo[36381]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Dec  1 08:30:05 web01 sshd[49856]: Accepted publickey for svc_monitor from 10.0.0.5 port 44668 ssh2
+Dec  1 08:33:45 web01 sshd[23445]: Accepted publickey for deploy from 10.0.0.15 port 32862 ssh2
+Dec  1 08:51:54 web01 sshd[48038]: Accepted publickey for deploy from 10.0.0.15 port 35427 ssh2
+Dec  1 09:00:05 web01 sshd[3117]: Accepted publickey for svc_monitor from 10.0.0.5 port 44950 ssh2
+Dec  1 09:05:40 web01 sshd[63814]: Accepted publickey for deploy from 10.0.0.15 port 45817 ssh2
+Dec  1 09:30:05 web01 sshd[10578]: Accepted publickey for svc_monitor from 10.0.0.5 port 37509 ssh2
+Dec  1 10:00:05 web01 sshd[15946]: Accepted publickey for svc_monitor from 10.0.0.5 port 36297 ssh2
+Dec  1 10:00:58 web01 sshd[26146]: Accepted publickey for deploy from 10.0.0.15 port 43672 ssh2
+Dec  1 10:02:00 web01 sshd[14421]: Invalid user admin from 203.0.113.45 port 57791
+Dec  1 10:02:00 web01 sshd[47168]: Failed password for invalid user admin from 203.0.113.45 port 37525 ssh2
+Dec  1 10:02:05 web01 sshd[10954]: Failed password for root from 203.0.113.45 port 38112 ssh2
+Dec  1 10:02:08 web01 sshd[1148]: Failed password for root from 203.0.113.45 port 54417 ssh2
+Dec  1 10:02:11 web01 sshd[52602]: Invalid user admin from 203.0.113.45 port 40542
+Dec  1 10:02:11 web01 sshd[9103]: Failed password for invalid user admin from 203.0.113.45 port 44293 ssh2
+Dec  1 10:02:15 web01 sshd[44037]: Failed password for root from 203.0.113.45 port 39296 ssh2
+Dec  1 10:02:18 web01 sshd[34764]: Failed password for root from 203.0.113.45 port 56712 ssh2
+Dec  1 10:02:22 web01 sshd[35413]: Invalid user admin from 203.0.113.45 port 53132
+Dec  1 10:02:22 web01 sshd[61497]: Failed password for invalid user admin from 203.0.113.45 port 51519 ssh2
+Dec  1 10:02:26 web01 sshd[63462]: Failed password for root from 203.0.113.45 port 56705 ssh2
+Dec  1 10:02:30 web01 sshd[14080]: Failed password for root from 203.0.113.45 port 35737 ssh2
+Dec  1 10:02:33 web01 sshd[55556]: Invalid user admin from 203.0.113.45 port 56252
+Dec  1 10:02:33 web01 sshd[47750]: Failed password for invalid user admin from 203.0.113.45 port 44576 ssh2
+Dec  1 10:02:36 web01 sshd[35754]: Failed password for root from 203.0.113.45 port 55752 ssh2
+Dec  1 10:02:41 web01 sshd[48451]: Failed password for root from 203.0.113.45 port 34628 ssh2
+Dec  1 10:02:44 web01 sshd[20401]: Invalid user admin from 203.0.113.45 port 36058
+Dec  1 10:02:44 web01 sshd[21770]: Failed password for invalid user admin from 203.0.113.45 port 50985 ssh2
+Dec  1 10:02:48 web01 sshd[58379]: Failed password for root from 203.0.113.45 port 43391 ssh2
+Dec  1 10:02:52 web01 sshd[17684]: Failed password for root from 203.0.113.45 port 34186 ssh2
+Dec  1 10:02:56 web01 sshd[23302]: Invalid user admin from 203.0.113.45 port 43273
+Dec  1 10:02:56 web01 sshd[6825]: Failed password for invalid user admin from 203.0.113.45 port 55337 ssh2
+Dec  1 10:03:01 web01 sshd[50712]: Failed password for root from 203.0.113.45 port 50496 ssh2
+Dec  1 10:03:06 web01 sshd[36124]: Failed password for root from 203.0.113.45 port 41576 ssh2
+Dec  1 10:03:10 web01 sshd[58369]: Invalid user admin from 203.0.113.45 port 33899
+Dec  1 10:03:10 web01 sshd[59036]: Failed password for invalid user admin from 203.0.113.45 port 43339 ssh2
+Dec  1 10:03:13 web01 sshd[29063]: Failed password for root from 203.0.113.45 port 37349 ssh2
+Dec  1 10:03:17 web01 sshd[43166]: Failed password for root from 203.0.113.45 port 49108 ssh2
+Dec  1 10:03:22 web01 sshd[12091]: Invalid user admin from 203.0.113.45 port 44027
+Dec  1 10:03:22 web01 sshd[25617]: Failed password for invalid user admin from 203.0.113.45 port 52473 ssh2
+Dec  1 10:03:27 web01 sshd[2377]: Failed password for root from 203.0.113.45 port 54349 ssh2
+Dec  1 10:03:31 web01 sshd[39303]: Failed password for root from 203.0.113.45 port 35181 ssh2
+Dec  1 10:03:34 web01 sshd[36128]: Invalid user admin from 203.0.113.45 port 55531
+Dec  1 10:03:34 web01 sshd[49290]: Failed password for invalid user admin from 203.0.113.45 port 45338 ssh2
+Dec  1 10:03:38 web01 sshd[53049]: Failed password for root from 203.0.113.45 port 39574 ssh2
+Dec  1 10:03:43 web01 sshd[45319]: Failed password for root from 203.0.113.45 port 48808 ssh2
+Dec  1 10:03:48 web01 sshd[27725]: Invalid user admin from 203.0.113.45 port 53046
+Dec  1 10:03:48 web01 sshd[30681]: Failed password for invalid user admin from 203.0.113.45 port 51205 ssh2
+Dec  1 10:03:53 web01 sshd[9369]: Failed password for root from 203.0.113.45 port 52167 ssh2
+Dec  1 10:03:57 web01 sshd[49899]: Failed password for root from 203.0.113.45 port 45172 ssh2
+Dec  1 10:04:01 web01 sshd[5996]: Invalid user admin from 203.0.113.45 port 38618
+Dec  1 10:04:01 web01 sshd[22675]: Failed password for invalid user admin from 203.0.113.45 port 41339 ssh2
+Dec  1 10:04:04 web01 sshd[43154]: Failed password for root from 203.0.113.45 port 41014 ssh2
+Dec  1 10:04:09 web01 sshd[47676]: Failed password for root from 203.0.113.45 port 41636 ssh2
+Dec  1 10:04:14 web01 sshd[7946]: Invalid user admin from 203.0.113.45 port 40975
+Dec  1 10:04:14 web01 sshd[41788]: Failed password for invalid user admin from 203.0.113.45 port 36058 ssh2
+Dec  1 10:04:17 web01 sshd[23807]: Failed password for root from 203.0.113.45 port 37052 ssh2
+Dec  1 10:04:22 web01 sshd[9455]: Failed password for root from 203.0.113.45 port 46297 ssh2
+Dec  1 10:04:27 web01 sshd[43926]: Invalid user admin from 203.0.113.45 port 36748
+Dec  1 10:04:27 web01 sshd[34048]: Failed password for invalid user admin from 203.0.113.45 port 37772 ssh2
+Dec  1 10:04:31 web01 sshd[64635]: Failed password for root from 203.0.113.45 port 55669 ssh2
+Dec  1 10:04:35 web01 sshd[29435]: Failed password for root from 203.0.113.45 port 54686 ssh2
+Dec  1 10:04:40 web01 sshd[51857]: Invalid user admin from 203.0.113.45 port 33341
+Dec  1 10:04:40 web01 sshd[7111]: Failed password for invalid user admin from 203.0.113.45 port 42694 ssh2
+Dec  1 10:04:44 web01 sshd[26435]: Failed password for root from 203.0.113.45 port 56566 ssh2
+Dec  1 10:04:49 web01 sshd[31001]: Failed password for root from 203.0.113.45 port 49593 ssh2
+Dec  1 10:20:42 web01 sshd[13391]: Accepted publickey for deploy from 10.0.0.15 port 46696 ssh2
+Dec  1 10:29:50 web01 sshd[51019]: Accepted publickey for deploy from 10.0.0.15 port 42825 ssh2
+Dec  1 10:30:05 web01 sshd[41685]: Accepted publickey for svc_monitor from 10.0.0.5 port 59055 ssh2
+Dec  1 10:34:42 web01 sshd[38268]: Accepted password for bob from 10.0.0.22 port 58924 ssh2
+Dec  1 10:36:42 web01 sudo[38493]:    bob : TTY=pts/3 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/journalctl -u nginx
+Dec  1 10:43:51 web01 sshd[8162]: Accepted publickey for deploy from 10.0.0.15 port 44724 ssh2
+Dec  1 11:00:05 web01 sshd[11735]: Accepted publickey for svc_monitor from 10.0.0.5 port 46161 ssh2
+Dec  1 11:03:22 web01 sshd[42459]: Accepted password for alice from 10.0.0.21 port 56061 ssh2
+Dec  1 11:04:07 web01 sshd[2335]: Accepted password for alice from 10.0.0.21 port 47081 ssh2
+Dec  1 11:30:05 web01 sshd[14195]: Accepted publickey for svc_monitor from 10.0.0.5 port 37218 ssh2
+Dec  1 12:00:05 web01 sshd[54928]: Accepted publickey for svc_monitor from 10.0.0.5 port 54481 ssh2
+Dec  1 12:00:36 web01 sshd[39941]: Accepted password for alice from 10.0.0.21 port 59622 ssh2
+Dec  1 12:26:52 web01 sshd[13697]: Accepted password for alice from 10.0.0.21 port 60911 ssh2
+Dec  1 12:28:52 web01 sudo[6130]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Dec  1 12:29:05 web01 sshd[36059]: Failed password for alice from 10.0.0.21 port 44422 ssh2
+Dec  1 12:29:15 web01 sshd[61878]: Accepted password for alice from 10.0.0.21 port 43528 ssh2
+Dec  1 12:30:05 web01 sshd[26324]: Accepted publickey for svc_monitor from 10.0.0.5 port 41461 ssh2
+Dec  1 12:31:15 web01 sudo[34149]:    alice : TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/apt update
+Dec  1 12:44:12 web01 sshd[15751]: Accepted publickey for deploy from 10.0.0.15 port 44521 ssh2
+Dec  1 12:45:12 web01 sshd[29800]: Accepted password for alice from 10.0.0.21 port 39055 ssh2
+Dec  1 12:51:03 web01 sshd[58497]: Accepted publickey for deploy from 10.0.0.15 port 56018 ssh2
+Dec  1 13:00:05 web01 sshd[23205]: Accepted publickey for svc_monitor from 10.0.0.5 port 48637 ssh2
+Dec  1 13:04:32 web01 sshd[53558]: Accepted publickey for deploy from 10.0.0.15 port 39142 ssh2
+Dec  1 13:10:00 web01 sshd[5093]: Failed password for alice from 198.51.100.23 port 36121 ssh2
+Dec  1 13:12:30 web01 sshd[16362]: Failed password for bob from 198.51.100.23 port 51471 ssh2
+Dec  1 13:15:00 web01 sshd[11042]: Invalid user carol from 198.51.100.23 port 58127
+Dec  1 13:15:00 web01 sshd[46896]: Failed password for invalid user carol from 198.51.100.23 port 40355 ssh2
+Dec  1 13:17:30 web01 sshd[47424]: Invalid user dave from 198.51.100.23 port 34989
+Dec  1 13:17:30 web01 sshd[49186]: Failed password for invalid user dave from 198.51.100.23 port 33661 ssh2
+Dec  1 13:20:00 web01 sshd[60475]: Invalid user erin from 198.51.100.23 port 34583
+Dec  1 13:20:00 web01 sshd[4003]: Failed password for invalid user erin from 198.51.100.23 port 53128 ssh2
+Dec  1 13:22:30 web01 sshd[63567]: Invalid user frank from 198.51.100.23 port 51914
+Dec  1 13:22:30 web01 sshd[41328]: Failed password for invalid user frank from 198.51.100.23 port 49877 ssh2
+Dec  1 13:25:00 web01 sshd[38511]: Invalid user grace from 198.51.100.23 port 33640
+Dec  1 13:25:00 web01 sshd[58228]: Failed password for invalid user grace from 198.51.100.23 port 55546 ssh2
+Dec  1 13:27:30 web01 sshd[51780]: Invalid user heidi from 198.51.100.23 port 43174
+Dec  1 13:27:30 web01 sshd[41419]: Failed password for invalid user heidi from 198.51.100.23 port 37822 ssh2
+Dec  1 13:30:00 web01 sshd[23503]: Invalid user ivan from 198.51.100.23 port 59709
+Dec  1 13:30:00 web01 sshd[20493]: Failed password for invalid user ivan from 198.51.100.23 port 40867 ssh2
+Dec  1 13:30:05 web01 sshd[25469]: Accepted publickey for svc_monitor from 10.0.0.5 port 35063 ssh2
+Dec  1 13:32:30 web01 sshd[47581]: Invalid user judy from 198.51.100.23 port 52237
+Dec  1 13:32:30 web01 sshd[62453]: Failed password for invalid user judy from 198.51.100.23 port 42712 ssh2
+Dec  1 13:33:02 web01 sshd[26660]: Accepted publickey for deploy from 10.0.0.15 port 42848 ssh2
+Dec  1 13:35:00 web01 sshd[61122]: Invalid user mallory from 198.51.100.23 port 44022
+Dec  1 13:35:00 web01 sshd[64249]: Failed password for invalid user mallory from 198.51.100.23 port 42856 ssh2
+Dec  1 13:37:30 web01 sshd[26887]: Invalid user oscar from 198.51.100.23 port 52793
+Dec  1 13:37:30 web01 sshd[50885]: Failed password for invalid user oscar from 198.51.100.23 port 59282 ssh2
+Dec  1 13:40:37 web01 sshd[2619]: Accepted password for bob from 10.0.0.22 port 43442 ssh2
+Dec  1 13:48:36 web01 sshd[28637]: Accepted password for alice from 10.0.0.21 port 53188 ssh2
+Dec  1 13:50:36 web01 sudo[33554]:    alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Dec  1 13:55:32 web01 sshd[45358]: Failed password for bob from 10.0.0.22 port 54301 ssh2
+Dec  1 13:55:36 web01 sshd[40384]: Failed password for bob from 10.0.0.22 port 53862 ssh2
+Dec  1 13:55:42 web01 sshd[48014]: Accepted password for bob from 10.0.0.22 port 41407 ssh2
+Dec  1 13:57:42 web01 sudo[26681]:    bob : TTY=pts/3 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Dec  1 14:00:05 web01 sshd[15146]: Accepted publickey for svc_monitor from 10.0.0.5 port 53030 ssh2
+Dec  1 14:20:49 web01 sshd[53433]: Accepted password for bob from 10.0.0.22 port 56935 ssh2
+Dec  1 14:22:49 web01 sudo[39958]:    bob : TTY=pts/2 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/apt update
+Dec  1 14:23:30 web01 sshd[21501]: Accepted password for bob from 10.0.0.22 port 57420 ssh2
+Dec  1 14:25:30 web01 sudo[52918]:    bob : TTY=pts/2 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/tail /var/log/nginx/error.log
+Dec  1 14:30:05 web01 sshd[55020]: Accepted publickey for svc_monitor from 10.0.0.5 port 38125 ssh2
+Dec  1 14:32:33 web01 sshd[3534]: Accepted password for alice from 10.0.0.21 port 44943 ssh2
+Dec  1 14:36:03 web01 sshd[31750]: Accepted publickey for deploy from 10.0.0.15 port 56292 ssh2
+Dec  1 14:49:13 web01 sshd[15512]: Accepted publickey for deploy from 10.0.0.15 port 38001 ssh2
+Dec  1 14:49:36 web01 sshd[4667]: Accepted password for alice from 10.0.0.21 port 37865 ssh2
+Dec  1 14:50:21 web01 sshd[28243]: Accepted password for alice from 10.0.0.21 port 58592 ssh2
+Dec  1 14:52:21 web01 sudo[49795]:    alice : TTY=pts/3 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/tail /var/log/nginx/error.log
+Dec  1 15:00:05 web01 sshd[58533]: Accepted publickey for svc_monitor from 10.0.0.5 port 52431 ssh2
+Dec  1 15:00:40 web01 sshd[25917]: Accepted password for bob from 10.0.0.22 port 53626 ssh2
+Dec  1 15:02:40 web01 sudo[26259]:    bob : TTY=pts/1 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/journalctl -u nginx
+Dec  1 15:18:35 web01 sshd[35319]: Failed password for bob from 10.0.0.22 port 52334 ssh2
+Dec  1 15:18:39 web01 sshd[30365]: Failed password for bob from 10.0.0.22 port 52910 ssh2
+Dec  1 15:18:45 web01 sshd[34496]: Accepted password for bob from 10.0.0.22 port 51167 ssh2
+Dec  1 15:23:27 web01 sshd[53148]: Accepted password for alice from 10.0.0.21 port 38378 ssh2
+Dec  1 15:30:05 web01 sshd[18611]: Accepted publickey for svc_monitor from 10.0.0.5 port 48244 ssh2
+Dec  1 16:00:05 web01 sshd[36454]: Accepted publickey for svc_monitor from 10.0.0.5 port 59125 ssh2
+Dec  1 16:30:05 web01 sshd[6621]: Accepted publickey for svc_monitor from 10.0.0.5 port 59049 ssh2
+Dec  1 16:30:13 web01 sshd[11218]: Accepted password for bob from 10.0.0.22 port 42174 ssh2
+Dec  1 16:30:29 web01 sshd[43873]: Accepted password for alice from 10.0.0.21 port 57415 ssh2
+Dec  1 16:42:28 web01 sshd[39390]: Accepted publickey for deploy from 10.0.0.15 port 51477 ssh2
+Dec  1 16:48:12 web01 sshd[46179]: Failed password for alice from 10.0.0.21 port 45946 ssh2
+Dec  1 16:48:22 web01 sshd[27103]: Accepted password for alice from 10.0.0.21 port 50089 ssh2
+Dec  1 16:57:06 web01 sshd[47783]: Accepted publickey for deploy from 10.0.0.15 port 36185 ssh2
+Dec  1 16:58:17 web01 sshd[27703]: Failed password for alice from 10.0.0.21 port 35135 ssh2
+Dec  1 16:58:27 web01 sshd[60106]: Accepted password for alice from 10.0.0.21 port 54162 ssh2
+Dec  1 17:00:05 web01 sshd[61870]: Accepted publickey for svc_monitor from 10.0.0.5 port 54860 ssh2
+Dec  1 17:00:19 web01 sshd[59419]: Failed password for alice from 10.0.0.21 port 60569 ssh2
+Dec  1 17:00:23 web01 sshd[41068]: Failed password for alice from 10.0.0.21 port 39768 ssh2
+Dec  1 17:00:29 web01 sshd[35673]: Accepted password for alice from 10.0.0.21 port 38692 ssh2
+Dec  1 17:00:47 web01 sshd[38845]: Accepted password for alice from 10.0.0.21 port 46028 ssh2
+Dec  1 17:01:29 web01 sshd[53961]: Accepted password for alice from 10.0.0.21 port 58473 ssh2
+Dec  1 17:03:29 web01 sudo[56041]:    alice : TTY=pts/4 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Dec  1 17:09:53 web01 sshd[17861]: Accepted password for bob from 10.0.0.22 port 53892 ssh2
+Dec  1 17:11:53 web01 sudo[60220]:    bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Dec  1 17:30:05 web01 sshd[32743]: Accepted publickey for svc_monitor from 10.0.0.5 port 41975 ssh2
+Dec  1 17:45:56 web01 sshd[15161]: Accepted publickey for deploy from 10.0.0.15 port 55660 ssh2
+Dec  1 18:00:05 web01 sshd[10913]: Accepted publickey for svc_monitor from 10.0.0.5 port 41178 ssh2
+Dec  1 18:00:22 web01 sshd[53690]: Accepted publickey for deploy from 10.0.0.15 port 41446 ssh2
+Dec  1 18:12:02 web01 sshd[49181]: Accepted publickey for deploy from 10.0.0.15 port 47761 ssh2
+Dec  1 18:27:13 web01 sshd[36387]: Accepted publickey for deploy from 10.0.0.15 port 33758 ssh2
+Dec  1 18:30:05 web01 sshd[8113]: Accepted publickey for svc_monitor from 10.0.0.5 port 56735 ssh2
+Dec  1 18:33:48 web01 sshd[34121]: Accepted password for bob from 10.0.0.22 port 34909 ssh2
+Dec  1 18:43:40 web01 sshd[2038]: Failed password for deploy from 10.0.0.15 port 42475 ssh2
+Dec  1 18:43:44 web01 sshd[10708]: Failed password for deploy from 10.0.0.15 port 37640 ssh2
+Dec  1 18:43:50 web01 sshd[6264]: Accepted publickey for deploy from 10.0.0.15 port 48034 ssh2
+Dec  1 21:47:00 web01 sshd[47816]: Failed password for deploy from 192.0.2.77 port 43859 ssh2
+Dec  1 21:47:11 web01 sshd[35896]: Failed password for deploy from 192.0.2.77 port 33806 ssh2
+Dec  1 21:47:25 web01 sshd[60659]: Failed password for deploy from 192.0.2.77 port 45728 ssh2
+Dec  1 21:47:35 web01 sshd[28744]: Failed password for deploy from 192.0.2.77 port 47092 ssh2
+Dec  1 21:47:48 web01 sshd[30309]: Failed password for deploy from 192.0.2.77 port 40281 ssh2
+Dec  1 21:48:04 web01 sshd[5717]: Failed password for deploy from 192.0.2.77 port 53509 ssh2
+Dec  1 21:48:15 web01 sshd[47299]: Failed password for deploy from 192.0.2.77 port 32908 ssh2
+Dec  1 21:48:30 web01 sshd[13030]: Failed password for deploy from 192.0.2.77 port 49730 ssh2
+Dec  1 21:48:43 web01 sshd[50206]: Failed password for deploy from 192.0.2.77 port 41505 ssh2
+Dec  1 21:49:30 web01 sshd[23319]: Accepted password for deploy from 192.0.2.77 port 52045 ssh2
+Dec  1 21:50:10 web01 sudo[17774]:    deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash
+Dec  1 21:51:00 web01 useradd[30569]: new user: name=sysupdate, UID=1005, GID=1005, home=/home/sysupdate, shell=/bin/bash, from=/dev/pts/1
+Dec  1 21:51:20 web01 usermod[12587]: add 'sysupdate' to group 'sudo'
