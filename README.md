@@ -257,8 +257,6 @@ and uploads the generated report as a build artifact.
 
 No code was copied from other projects; the rule format is inspired by the concepts above.
 
-Parts of this project were developed with AI assistance.
-
 ## License
 
 MIT, see [LICENSE](LICENSE).
