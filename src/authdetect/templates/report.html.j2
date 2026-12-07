@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication Threat Detection Report</title>
+<style>
+  :root { --bg:#0f1720; --panel:#16212d; --line:#253445; --text:#e6edf3; --muted:#8b9bb0;
+          --critical:#d62828; --high:#f77f00; --medium:#fcbf49; --low:#8d99ae; --informational:#adb5bd; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { margin:0 0 4px; font-size: 26px; }
+  h2 { font-size: 18px; margin: 36px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .tiles { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-top:20px; }
+  .tile { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .tile .v { font-size: 28px; font-weight: 600; }
+  .tile .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .tile.critical .v { color: var(--critical);} .tile.high .v { color: var(--high);} .tile.medium .v { color: var(--medium);} .tile.low .v { color: var(--low);}
+  img.chart { width:100%; background:#fff; border-radius:8px; margin-top:8px; }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight:600; font-size:12px; text-transform: uppercase; letter-spacing:.04em; }
+  .sev { display:inline-block; padding:2px 8px; border-radius: 10px; font-size: 11px; font-weight:700; text-transform: uppercase; color:#111; }
+  .sev.critical{background:var(--critical); color:#fff;} .sev.high{background:var(--high);} .sev.medium{background:var(--medium);} .sev.low{background:var(--low);}
+  a { color:#6cb6ff; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:8px; margin:10px 0; padding: 10px 14px; }
+  summary { cursor:pointer; font-weight:600; }
+  pre { background:#0b1118; border:1px solid var(--line); padding:10px; border-radius:6px; overflow-x:auto; font-size:12px; white-space: pre-wrap; word-break: break-all; }
+  ul { margin: 6px 0 0 18px; padding:0; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Authentication Threat Detection Report</h1>
+  <div class="muted">Generated {{ summary.generated_at }} · auth-log-attack-detector v{{ summary.tool_version }} · times in UTC</div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Events analyzed</div><div class="v">{{ summary.events_analyzed }}</div></div>
+    <div class="tile"><div class="k">Alerts</div><div class="v">{{ summary.alert_count }}</div></div>
+    {% for sev, n in summary.alerts_by_severity.items() if sev != 'informational' %}
+    <div class="tile {{ sev }}"><div class="k">{{ sev }}</div><div class="v">{{ n }}</div></div>
+    {% endfor %}
+  </div>
+  <p class="muted">Sources: {% for k, v in summary.events_by_source.items() %}{{ k }} ({{ v }} events){% if not loop.last %}, {% endif %}{% endfor %} · Range {{ summary.time_range.start }} → {{ summary.time_range.end }}</p>
+
+  {% if chart %}
+  <h2>Timeline</h2>
+  <img class="chart" alt="Authentication activity timeline" src="data:image/png;base64,{{ chart }}">
+  {% endif %}
+
+  <h2>Alerts</h2>
+  <table>
+    <thead><tr><th>Severity</th><th>Rule</th><th>Title</th><th>First seen</th><th>Events</th><th>Source IPs</th><th>Users</th><th>ATT&amp;CK</th></tr></thead>
+    <tbody>
+    {% for a in alerts %}
+      <tr>
+        <td><span class="sev {{ a.severity }}">{{ a.severity }}</span></td>
+        <td>{{ a.rule_id }}</td>
+        <td>{{ a.title }}</td>
+        <td>{{ a.first_seen[:19].replace('T', ' ') }}</td>
+        <td>{{ a.event_count }}</td>
+        <td>{{ a.src_ips | join(', ') or '–' }}</td>
+        <td>{{ (a.users[:4] | join(', ')) or '–' }}{% if a.users|length > 4 %} +{{ a.users|length - 4 }}{% endif %}</td>
+        <td>{% for t in a.mitre %}<a href="{{ mitre_url(t) }}">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>MITRE ATT&amp;CK coverage</h2>
+  <table>
+    <thead><tr><th>Technique</th><th>Name</th><th>Tactic</th><th>Alerts</th></tr></thead>
+    <tbody>
+    {% for t in summary.mitre_techniques %}
+      <tr><td><a href="{{ mitre_url(t.id) }}">{{ t.id }}</a></td><td>{{ t.name }}</td><td>{{ t.tactic }}</td><td>{{ t.alerts }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Alert details</h2>
+  {% for a in alerts %}
+  <details {% if a.severity == 'critical' %}open{% endif %}>
+    <summary><span class="sev {{ a.severity }}">{{ a.severity }}</span> {{ a.alert_id }} · {{ a.title }}</summary>
+    <p>{{ a.description }}</p>
+    <p class="muted">Hosts: {{ a.hosts | join(', ') }} · {{ a.first_seen[:19].replace('T',' ') }} → {{ a.last_seen[:19].replace('T',' ') }} · {{ a.event_count }} events</p>
+    {% if a.response %}<strong>Recommended response</strong><ul>{% for r in a.response %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+    <p><strong>Evidence</strong> (first 10 of {{ a.event_count }})</p>
+    <pre>{% for e in a.evidence[:10] %}{{ e.raw }}
+{% endfor %}</pre>
+  </details>
+  {% endfor %}
+
+  <footer>Detections are heuristic and tuned for the bundled synthetic dataset; validate thresholds against your own baseline before relying on them.</footer>
+</main>
+</body>
+</html>
