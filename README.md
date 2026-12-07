@@ -101,6 +101,9 @@ authdetect analyze \
   --year 2026 --out reports/
 ```
 
+On Windows, if Smart App Control / Application Control blocks the `authdetect.exe`
+launcher, run the same commands as `python -m authdetect ...`.
+
 Open `reports/report.html` in a browser. Other outputs: `alerts.json` (full
 evidence, SIEM/SOAR-friendly), `alerts.csv` (spreadsheet triage), `report.md`.
 
