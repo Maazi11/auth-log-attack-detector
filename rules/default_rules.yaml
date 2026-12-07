@@ -1,0 +1,167 @@
+# Default detection rules for auth-log-attack-detector.
+#
+# Every rule runs against normalized events, so one rule covers both Linux
+# (sshd/sudo/useradd) and Windows Security (4624/4625/4720/4732/...) logs.
+# Thresholds are starting points: tune them against your own baseline.
+# Times are evaluated in UTC.
+
+rules:
+  - id: AUTH-001
+    title: Brute-force password guessing from a single source
+    type: aggregate
+    severity: high
+    mitre: [T1110.001]
+    where: {action: login_failure}
+    group_by: [src_ip]
+    threshold: 10
+    window: 5m
+    description: >
+      10 or more failed logins from the same source address within 5 minutes.
+      Typical of automated SSH or RDP password-guessing tools.
+    response:
+      - Check whether any login from this source later succeeded (see AUTH-003).
+      - Block the source address at the firewall or with fail2ban / Windows Firewall.
+      - Confirm targeted accounts have strong passwords or key/MFA-only access.
+
+  - id: AUTH-002
+    title: Password spraying across many accounts
+    type: aggregate
+    severity: high
+    mitre: [T1110.003]
+    where: {action: login_failure}
+    group_by: [src_ip]
+    distinct: user
+    threshold: 8
+    window: 30m
+    description: >
+      Failed logins for 8 or more different accounts from one source within
+      30 minutes. Spraying uses few attempts per account to stay under lockout
+      thresholds, so per-account counters miss it.
+    response:
+      - List every targeted account and check each for a later successful login.
+      - Block the source and review whether the usernames reveal a leaked user list.
+      - Enforce MFA for remote access.
+
+  - id: AUTH-003
+    title: Successful login after repeated failures (possible compromised credentials)
+    type: sequence
+    severity: critical
+    mitre: [T1110, T1078]
+    first: {action: login_failure}
+    then: {action: login_success}
+    group_by: [src_ip]
+    threshold: 5
+    window: 15m
+    description: >
+      5 or more failed logins followed by a successful login from the same
+      source within 15 minutes. The brute force probably worked.
+    response:
+      - Treat as an incident. Disable or reset the account that logged in.
+      - Review everything the session did afterwards (sudo, new users, group changes).
+      - Isolate the host if follow-on activity is found.
+
+  - id: AUTH-004
+    title: New local user account created
+    type: match
+    severity: medium
+    mitre: [T1136.001]
+    where: {action: user_created}
+    group_by: [host]
+    description: >
+      A local account was created. Legitimate during provisioning, but also a
+      common persistence step after a compromise.
+    response:
+      - Confirm the account creation against a change ticket.
+      - If unexpected, disable the account and investigate who created it.
+
+  - id: AUTH-005
+    title: User added to a privileged group
+    type: match
+    severity: high
+    mitre: [T1098]
+    where:
+      action: group_member_added
+      group: [sudo, wheel, admin, root, Administrators, Domain Admins, Enterprise Admins, Remote Desktop Users]
+    group_by: [host]
+    description: >
+      An account was added to an administrative group, granting it elevated
+      privileges.
+    response:
+      - Verify the change was approved.
+      - If not, remove the membership and review the actor that made the change.
+
+  - id: AUTH-006
+    title: Security audit log cleared
+    type: match
+    severity: high
+    mitre: [T1070.001]
+    where: {action: log_cleared}
+    group_by: [host]
+    description: >
+      The Windows Security log was cleared (Event ID 1102). Attackers clear
+      logs to hide their activity; legitimate clearing is rare.
+    response:
+      - Preserve any remaining logs and forwarded copies (SIEM) immediately.
+      - Identify the account that cleared the log and review its recent activity.
+
+  - id: AUTH-007
+    title: Successful interactive login outside business hours
+    type: match
+    severity: low
+    mitre: [T1078]
+    where:
+      action: login_success
+      not_logon_type: ["4", "5"]   # ignore batch and service logons
+    outside_hours: [6, 20]          # business hours 06:00-20:00 UTC
+    group_by: [user]
+    description: >
+      A user logged in outside 06:00-20:00 UTC. Low severity on its own; useful
+      context when it coincides with other alerts.
+    response:
+      - Check with the user or their manager whether the login was expected.
+
+  - id: AUTH-008
+    title: Account locked out
+    type: match
+    severity: medium
+    mitre: [T1110]
+    where: {action: account_lockout}
+    group_by: [user]
+    description: >
+      An account hit the lockout threshold (Event ID 4740), often a side effect
+      of password guessing.
+    response:
+      - Find the source of the failed attempts before unlocking the account.
+
+  - id: AUTH-009
+    title: Root shell obtained through sudo
+    type: match
+    severity: medium
+    mitre: [T1548.003]
+    where:
+      action: sudo_command
+      command__contains: ["/bin/bash", "/bin/sh", "/bin/zsh", "su -", "su root"]
+    group_by: [user]
+    description: >
+      A user ran an interactive root shell via sudo instead of a specific
+      command. Common right after an attacker gains a foothold.
+    response:
+      - Confirm the user is an administrator who needed a root shell.
+      - Review the shell history and any changes made during the session.
+
+  - id: AUTH-010
+    title: RDP login from an external address
+    type: match
+    severity: high
+    mitre: [T1021.001, T1078]
+    where:
+      action: login_success
+      logon_type: "10"
+      ip_scope: external
+    group_by: [src_ip]
+    description: >
+      A successful Remote Desktop logon (logon type 10) from an internet
+      address. RDP should normally only be reachable through a VPN.
+    response:
+      - Confirm whether the session was expected; if not, disconnect it and reset the account.
+      - Remove direct RDP exposure; require VPN plus MFA.
