@@ -100,3 +100,13 @@ class TestWindowsSecurity:
         lines = [json.dumps({"TimeCreated": "2026-12-01T00:00:00Z", "EventID": 4624, "Computer": "A"}), "{broken"]
         with pytest.raises(ValueError, match="line 2"):
             list(windows_security.parse_lines(lines))
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("2026-12-02T02:10:00.0000000Z", datetime(2026, 12, 2, 2, 10, tzinfo=timezone.utc)),            # .NET 7 digits
+    ("2026-12-02T03:10:00.1234567+01:00", datetime(2026, 12, 2, 2, 10, 0, 123456, tzinfo=timezone.utc)),
+    ("2026-12-02T02:10:00.5Z", datetime(2026, 12, 2, 2, 10, 0, 500000, tzinfo=timezone.utc)),         # 1 digit
+    ("2026-12-02T02:10:00", datetime(2026, 12, 2, 2, 10, tzinfo=timezone.utc)),                       # naive = UTC
+])
+def test_windows_timestamp_formats(raw, expected):
+    assert windows_security._parse_time(raw) == expected

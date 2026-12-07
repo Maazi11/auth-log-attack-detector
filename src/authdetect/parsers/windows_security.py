@@ -8,6 +8,7 @@ exports from Winlogbeat/Wazuh after a simple field rename.
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator
@@ -51,12 +52,13 @@ def _clean(value: Any) -> str | None:
 
 def _parse_time(value: str) -> datetime:
     # Accept "2026-12-07T10:00:00Z", offsets, and 7-digit .NET fractions.
-    value = value.replace("Z", "+00:00")
-    if "." in value:
-        head, _, tail = value.partition(".")
-        frac = "".join(ch for ch in tail if ch.isdigit())
-        offset = tail[len(frac):]
-        value = f"{head}.{frac[:6]}{offset}"
+    value = value.strip().replace("Z", "+00:00")
+    m = re.match(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d+))?(.*)$", value)
+    if not m:
+        raise ValueError(f"unrecognised timestamp '{value}'")
+    head, frac, offset = m.group(1), m.group(2) or "", m.group(3)
+    # Python 3.10's fromisoformat only accepts 0, 3 or 6 fractional digits; .NET writes 7.
+    value = head + (f".{(frac + '000000')[:6]}" if frac else "") + offset
     ts = datetime.fromisoformat(value)
     if ts.tzinfo is None:
         ts = ts.replace(tzinfo=timezone.utc)
